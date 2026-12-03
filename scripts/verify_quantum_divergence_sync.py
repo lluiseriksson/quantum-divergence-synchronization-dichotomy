@@ -436,20 +436,50 @@ def verify_pure_state_power_fidelity() -> dict:
     U_p4[4:6, 4:6] = i2
     r4 = check_beta_proj(4, 2, B_H, U_p4)
 
-    # Symbolic power-fidelity & log-fidelity threshold verification
+    # Symbolic power-fidelity & log-fidelity threshold verification + exact 2x2 matrix W
     u, p, beta_sym = sp.symbols("u p beta", positive=True)
+    s_u = sp.sqrt(u * (1 - u))
+    P1_2 = sp.Matrix([[1, 0], [0, 0]])
+    P2_2 = sp.Matrix([[u, s_u], [s_u, 1 - u]])
+    W_2 = sp.simplify(2 * (P1_2 * P2_2 * P1_2 + P2_2 * P1_2 * P2_2 - P1_2 * P2_2 - P2_2 * P1_2))
+    W_expected = 2 * sp.Matrix([[-u * (1 - u), -(1 - u) * s_u], [-(1 - u) * s_u, u * (1 - u)]])
+    assert sp.simplify(W_2 - W_expected) == sp.zeros(2, 2)
+    assert sp.simplify((W_2 * W_2).trace() - 8 * u * (1 - u) ** 2) == 0
+
     T_up = sp.simplify(4 * (1 - u) * ((beta_sym - 2 * u) * sp.diff(u ** p, u) + 2 * u * (1 - u) * sp.diff(u ** p, u, 2)))
     assert sp.simplify(T_up - 4 * p * u ** (p - 1) * (1 - u) * (beta_sym + 2 * p - 2 - 2 * p * u)) == 0
     T_log = sp.simplify(4 * (1 - u) * ((beta_sym - 2 * u) * sp.diff(sp.log(u), u) + 2 * u * (1 - u) * sp.diff(sp.log(u), u, 2)))
     assert sp.simplify(T_log - 4 * (beta_sym - 2) * (1 - u) / u) == 0
+
+    # Real RP^{d-1} power-fidelity trap verification: K_3 (0 < p < 2/3) and C_L (2p sin^2(pi/L) < 1)
+    th_r, a0_r, a1_r, a2_r = sp.symbols("th_r a0_r a1_r a2_r", real=True)
+    d2_inplane = sp.simplify(sp.diff(sp.cos(th_r) ** (2 * p), th_r, 2))
+    assert sp.simplify(d2_inplane - 2 * p * sp.cos(th_r) ** (2 * p - 2) * (2 * p * sp.sin(th_r) ** 2 - 1)) == 0
+    assert sp.simplify(d2_inplane.subs(th_r, sp.pi / 3) - 2 ** (2 - 2 * p) * p * (3 * p - 2)) == 0
+    # K_3 exact 3x3 out-of-plane Hessian for u^p
+    v_k3 = [
+        sp.Matrix([1, 0, a0_r]),
+        sp.Matrix([sp.Rational(1, 2), sp.sqrt(3) / 2, a1_r]),
+        sp.Matrix([-sp.Rational(1, 2), sp.sqrt(3) / 2, a2_r]),
+    ]
+    E_k3 = sum(
+        ((v_k3[i].dot(v_k3[j])) ** 2 / (v_k3[i].dot(v_k3[i]) * v_k3[j].dot(v_k3[j]))) ** p
+        for i in range(3) for j in range(i + 1, 3)
+    )
+    vars_k3 = [a0_r, a1_r, a2_r]
+    H_k3 = sp.Matrix(3, 3, lambda i, j: sp.simplify(sp.diff(E_k3, vars_k3[i], vars_k3[j]).subs({a0_r: 0, a1_r: 0, a2_r: 0})))
+    eigs_k3 = {sp.simplify(k): v for k, v in H_k3.eigenvals().items()}
+    assert eigs_k3 == {sp.Integer(0): 2, sp.simplify(-12 * p / 2 ** (2 * p)): 1}
 
     return {
         "u_test": "9/25",
         "RP2_beta1": r1,
         "CP2_beta2": r2,
         "HP2_beta4": r4,
+        "exact_W_2x2_verified": True,
         "symbolic_u_p_verified": True,
         "symbolic_log_u_formula": "4*(beta - 2)*(1 - u)/u",
+        "RP_K3_and_CL_traps_verified": True,
     }
 
 
@@ -481,10 +511,17 @@ def verify_qubit_bures_and_jsd() -> dict:
     expected_d_xhp = sp.Rational(1, 2) * sp.log((1 + x) / (1 - x)) + x / (1 - x ** 2)
     assert sp.simplify(sp.expand_log(d_xhp - expected_d_xhp, force=True)) == 0
 
+    # (c) Quaternionic mixed qubit S^4 (Sp(2)): T_{S^4, phi}(t) = T_{S^2, phi}(t) + 4*(1-t)*phi'(t)
+    phi_fn = sp.Function("phi")
+    T_S2_gen = 2 * (1 - t) ** 2 * (sp.diff(phi_fn(t), t) + (1 + t) * sp.diff(phi_fn(t), t, 2))
+    T_S4_gen = 2 * (1 - t) * (3 - t) * sp.diff(phi_fn(t), t) + 2 * (1 - t) ** 2 * (1 + t) * sp.diff(phi_fn(t), t, 2)
+    assert sp.simplify(T_S4_gen - (T_S2_gen + 4 * (1 - t) * sp.diff(phi_fn(t), t))) == 0
+
     return {
         "qubit_bures_exact_formula": "r^2*(1-t)^2*(4 - r^2*(3-t)) / (8*(1 - r^2*(1-t)/2)^(3/2))",
         "qubit_jsd_chain_rule_verified": True,
         "qubit_jsd_derivative": "(1/2)*log((1+x)/(1-x)) + x/(1-x^2) > 0 for x in (0, 1)",
+        "quaternionic_S4_excess_verified": True,
     }
 
 

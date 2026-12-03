@@ -3,7 +3,7 @@
   "ast_audit": {
     "status": "ZERO_FLOAT_AST_CLEAN",
     "violations": 0,
-    "script_sha256": "02c8ee0714a7eb919389f1976e28dfb4e50d91477c58d13412fe18dcc82736b1"
+    "script_sha256": "3b09d2162b78d52596bde531db7d450248c62b92c7ef6eda9b28b3e0da37471e"
   },
   "hurwitz_involution": {
     "beta_1_coeff": 1,
@@ -51,13 +51,16 @@
       "sum_ddu": "5248/625",
       "sum_du_sq": "18432/15625"
     },
+    "exact_W_2x2_verified": true,
     "symbolic_u_p_verified": true,
-    "symbolic_log_u_formula": "4*(beta - 2)*(1 - u)/u"
+    "symbolic_log_u_formula": "4*(beta - 2)*(1 - u)/u",
+    "RP_K3_and_CL_traps_verified": true
   },
   "qubit_bures_and_jsd": {
     "qubit_bures_exact_formula": "r^2*(1-t)^2*(4 - r^2*(3-t)) / (8*(1 - r^2*(1-t)/2)^(3/2))",
     "qubit_jsd_chain_rule_verified": true,
-    "qubit_jsd_derivative": "(1/2)*log((1+x)/(1-x)) + x/(1-x^2) > 0 for x in (0, 1)"
+    "qubit_jsd_derivative": "(1/2)*log((1+x)/(1-x)) + x/(1-x^2) > 0 for x in (0, 1)",
+    "quaternionic_S4_excess_verified": true
   },
   "real_rebit_c5_fourier": {
     "H4_exact_match": true,
@@ -69,5 +72,5 @@
       "mode_9": "0"
     }
   },
-  "master_sha256": "c6869f115ac860fee41060c2e70b4321f146b0df5feb08f2cea5386ef10490d0"
+  "master_sha256": "fd12c6e1839f63167b39a65e484eb338347d1b699dfe5cd012ae618cec42b742"
 }
