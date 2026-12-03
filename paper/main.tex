@@ -1,0 +1,701 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black,
+  pdftitle={The Universal Quantum Divergence Synchronization Dichotomy},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Hq}{\mathbb{H}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ReOp}{\operatorname{Re}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Orb}{\mathcal{O}}
+\newcommand{\Herm}{\mathcal{H}}
+\newcommand{\Ugrp}{\mathrm{U}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\HP}{\mathbb{HP}}
+\newcommand{\FP}{\mathbb{FP}}
+
+\title{\textbf{The Universal Quantum Divergence Synchronization Dichotomy:\\Hurwitz--Dyson $\beta$-K\"ahler--Monge--Birkhoff Identities,\\Petz $f$-Divergences, Pure-State Power-Fidelity Thresholds,\\and Real-vs-Complex Separation}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When does minimizing pairwise quantum information divergences $\mathcal{E}_{\mathcal{D}}(\rho) = \sum_{u,v} w_{uv}\mathcal{D}(\rho_u \| \rho_v)$ over an isospectral orbit $\Orb_\lambda(\Ugrp_d(\F)) \subset \Herm_d(\F)$ of mixed or pure quantum states on a connected weighted graph possess a \emph{universally benign} nonconvex landscape---every non-synchronized critical point is a strict saddle, with extremal synchronization threshold $\mu_c = 0$---versus when do dense graphs trap gradient flows in strictly stable spurious local minima ($\mu_c > 0$)? Previous geometric synchronization analyses have been restricted almost exclusively to Euclidean Hilbert--Schmidt inner products $\Tr(\rho_u \rho_v)$, leaving the canonical non-Euclidean divergences of quantum information theory largely unexplored.
+
+We establish a sharp, universal synchronization dichotomy across all three associative Hurwitz division algebras $\F \in \{\R, \C, \Hq\}$ (Dyson indices $\beta \in \{1, 2, 4\}$) and across the central divergence families of quantum information geometry. First (\textbf{Theorem~\ref{thm:master-beta-monge}}), for any spectral payoff $\Phi_M(\rho_1, \rho_2) = \sum_{i,q=1}^d M_{iq} P_{iq}$ in the doubly stochastic eigenbasis overlap matrix $P_{iq} = \|U_{iq}\|_{\F}^2$, we prove the exact \emph{Master Hurwitz--Dyson $\beta$-K\"ahler--Monge--Birkhoff Identity} under the canonical KKS tangent field $K_a(\rho) = V(\sigma \circ (V^\dagger H_a V))V^\dagger$ ($\sigma_{ij} = \sgn(\lambda_i - \lambda_j)$):
+\[
+T_{M, \beta}^{\mathrm{KKS}}(\rho_1, \rho_2)
+\;=\; 4\beta \sum_{\substack{i < j,\; r < s \\ \lambda_i > \lambda_j,\; \lambda_r > \lambda_s}} \Delta_{ij; rs}(M)\,P_{is} P_{jr}
+\;+\; 4(\beta - 2) \sum_{\substack{i < j \\ \lambda_i > \lambda_j}} \sum_{k=1}^{d-1} \Delta_{ij;\, k, k+1}(M)\,\bigl\|(Q_k)_{ji}\bigr\|_{\F}^2,
+\]
+where $\Delta_{ij; rs}(M) := M_{ir} - M_{is} - M_{jr} + M_{js}$ is the Monge mixed difference and $Q_k := \sum_{r=1}^k \Pi_r(\rho_2)$ is the cumulative rank-$k$ spectral projector of $\rho_2$. Because every Petz quantum $f$-divergence $D_\varphi(\rho_1\|\rho_2)$ with strictly convex $\varphi \in C^2((0,\infty))$ ($\varphi'' > 0$) has strictly supermodular kernel $M_\varphi(\lambda_i, \lambda_q) = -\lambda_q\,\varphi(\lambda_i/\lambda_q)$, this proves $\mu_c(\Orb_\lambda(\SU(d)), D_\varphi) = 0$ and $\mu_c(\Orb_\lambda(\Sp(d)), D_\varphi) = 0$ universally across all connected weighted (even directed/asymmetric!) graphs---covering Umegaki relative entropy (KL), reverse KL, Jeffreys, $\chi^2$, quantum Hellinger, all Tsallis divergences ($\forall \alpha > 0$), and logarithmic Petz--R\'enyi divergences ($\forall \alpha > 1$). Second (\textbf{Theorem~\ref{thm:pure-power-fidelity}}), for pure states $P_1, P_2 \in \FP^{d-1}$ with fidelity $u = \Tr_{\F}(P_1 P_2) \in (0, 1)$, we prove the exact threshold law $T_{\FP^{d-1}, \phi}^{\mathrm{KKS}}(u) = 4(1-u)[(\beta - 2u)\phi'(u) + 2u(1-u)\phi''(u)]$: for $\phi(u) = u^p$, complex $\CP^{d-1}$ is benign for all $p > 0$ (including concave Bures--Wasserstein $p = \frac{1}{2}$, with critical boundary $\log u$), quaternionic $\HP^{d-1}$ is benign for all $p > -1$ (including $\log u$ with $T = 8(1-u)/u > 0$), while real $\RP^{d-1}$ fails for every $p > 0$. Third (\textbf{Theorem~\ref{thm:qubit-bures-jsd}}), for mixed qubits ($d = 2$, arbitrary purity $r \in (0, 1]$), we prove universal benignness ($\mu_c = 0$) for both the strictly concave Bures--Wasserstein root-fidelity $\sqrt{F}$ and the Quantum Jensen--Shannon divergence $-D_{\mathrm{JS}}$. Fourth (\textbf{Theorem~\ref{thm:real-rebit-traps}}), in real quantum mechanics ($\beta = 1$, $\SO(d)$), we prove via exact anti-periodic $2\times 2$ Fourier blocks over $\Q(\sqrt{5})$ on $C_5[K_m]$ that $\mu_c(\Orb_\lambda(\SO(d)), D_\varphi) \ge \frac{3}{5}$ for \emph{every} $d \ge 2$, \emph{every} non-scalar spectrum $\lambda$, and \emph{every} strictly convex Petz $f$-divergence $D_\varphi$---establishing a sharp, observable optimization separation between complex ($\mu_c = 0$) and real ($\mu_c \ge \frac{3}{5}$) quantum mechanics.
+
+Twenty-five auxiliary integer-ring algebraic lemmas (\texttt{0~sorryAx}, \texttt{0~Classical.choice}, \texttt{0~ofReduceBool}) are verified in standalone zero-Mathlib Lean~4.36.0, paired with an AST-pure zero-float SymPy verifier certifying all six structural layers over $\Q$, $\Q(i)$, and $\Q(\sqrt{5})$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Quantum information geometry, Petz $f$-divergences, Umegaki relative entropy, Petz--R\'enyi divergence, Bures--Wasserstein fidelity, Quantum Jensen--Shannon divergence, Hurwitz division algebras, coadjoint orbits, nonconvex optimization, synchronization landscape, real-vs-complex quantum mechanics, Lean~4.
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+A central theme in modern nonconvex optimization and geometric dynamical systems is the \emph{synchronization landscape problem}: given a compact homogeneous manifold $\mathcal{M}$ and a connected weighted graph $G = (V, E, w)$ ($w_{uv} > 0$), when does the pairwise alignment objective $\mathcal{E}(\rho) = \sum_{(u,v) \in E} w_{uv}\,\Phi(\rho_u, \rho_v)$ admit no spurious local maxima (i.e.\ every non-synchronized critical point is a strict saddle, corresponding to extremal synchronization threshold $\mu_c(\mathcal{M}, \Phi) = 0$), versus when do dense graphs of minimum degree ratio $\ge \mu$ admit strictly stable spurious local maxima ($\mu_c(\mathcal{M}, \Phi) > 0$)?
+
+For classical Kuramoto oscillators on $S^1 = \SO(2)$, dense graphs with $\mu < \frac{3}{4}$ admit stable twisted local maxima~\cite{Taylor2012,LingXuBandeira2019,KassabovStrogatzTownsend2022,AbdallaBandeiraKassabovSouzaStrogatzTownsend2024}, whereas Markdahl--Thunberg--Gon\c{c}alves~\cite{MarkdahlThunbergGoncalves2018,Markdahl2020} proved that spheres $S^k$ ($k \ge 2$) are universally benign ($\mu_c = 0$). Recent work extended this dichotomy to real/complex/quaternionic Stiefel manifolds, Cartan symmetric spaces, and coadjoint orbits of compact Lie groups under \emph{Euclidean Hilbert--Schmidt} interactions $\Phi(\rho_1, \rho_2) = \phi(\Tr(\rho_1 \rho_2))$ with $\phi$ convex~\cite{Eriksson2026Cartan,Eriksson2026Coadjoint}.
+
+\paragraph{The Quantum Information Geometry Gap.}
+In quantum information theory, quantum state synchronization, distributed quantum reference-frame alignment, and quantum barycenter estimation~\cite{Petz1986,NielsenChuang2010,Wilde2017,BhatiaJainLim2019,HiaiMosonyi2011}, the physically canonical discrepancy between two density matrices $\rho_1, \rho_2 \in \mathcal{D}_d$ is \emph{not} the Euclidean Hilbert--Schmidt distance $\|\rho_1 - \rho_2\|_{\mathrm{HS}}^2$. Rather, it is drawn from three fundamental families of non-Euclidean quantum divergences:
+\begin{enumerate}
+\item \textbf{Petz Quantum $f$-Divergences~\cite{Petz1986,HiaiMosonyiPetzBeny2011}:}
+\begin{equation}\label{eq:petz-def}
+D_\varphi(\rho_1 \| \rho_2) \;:=\; \bigl\langle \rho_2^{1/2},\; \varphi(L_{\rho_1} R_{\rho_2}^{-1})(\rho_2^{1/2}) \bigr\rangle_{\mathrm{HS}}
+\;=\; \sum_{i, q = 1}^d \lambda_q\,\varphi\!\left(\frac{\lambda_i}{\lambda_q}\right)\bigl|\langle u_i | v_q \rangle\bigr|^2,
+\end{equation}
+which unifies Umegaki's quantum relative entropy ($\varphi(t) = t\log t$), reverse relative entropy ($-\log t$), Jeffreys symmetrized KL, quantum $\chi^2$-divergence ($(t-1)^2$), symmetric $\chi^2$ ($(t-1)^2/(t+1)$), squared quantum Hellinger distance ($(\sqrt{t}-1)^2$), Tsallis divergences, and the entire family of Petz--R\'enyi divergences $Q_\alpha(\rho_1\|\rho_2) = \Tr(\rho_1^\alpha \rho_2^{1-\alpha})$ for \emph{all} $\alpha \in (0, \infty)$!
+\item \textbf{Bures--Wasserstein Geometry and Uhlmann--Jozsa Power Fidelities~\cite{Uhlmann1976,BhatiaJainLim2019}:}
+The Bures--Wasserstein squared distance $d_B^2(\rho_1, \rho_2) = 2 - 2\sqrt{F(\rho_1, \rho_2)}$, where $\sqrt{F(\rho_1, \rho_2)} = \Tr\sqrt{\sqrt{\rho_1}\rho_2\sqrt{\rho_1}}$ is \emph{strictly concave} in $\Tr(\rho_1\rho_2)$ even for pure states ($u^{1/2}$ vs.\ $u$), violating the convexity assumptions of all existing Euclidean benignness theorems!
+\item \textbf{Quantum Jensen--Shannon Divergence~\cite{MajteyLambertiPrato2005,BrietHarremoes2009}:}
+$D_{\mathrm{JS}}(\rho_1, \rho_2) := S\!\left(\frac{\rho_1+\rho_2}{2}\right) - \frac{1}{2}\bigl(S(\rho_1) + S(\rho_2)\bigr)$, a bounded symmetric quantum metric built from von Neumann entropy $S(\rho) = -\Tr(\rho\log\rho)$.
+\end{enumerate}
+
+At the same time, foundational quantum theory has long investigated operational differences between complex quantum mechanics ($\F = \C$, Dyson index $\beta = 2$), real quantum mechanics on rebits ($\F = \R$, $\beta = 1$), and quaternionic quantum mechanics ($\F = \Hq$, $\beta = 4$)~\cite{Dyson1962,RenouEtAl2021}. Does nonconvex synchronization under quantum divergences distinguish $\F = \R$ from $\F = \C$ and $\F = \Hq$?
+
+\paragraph{Summary of Main Results.}
+We resolve these questions through four exact theorems (summarized in Table~\ref{tab:master-dichotomy}):
+\begin{enumerate}
+\item \textbf{Theorem~\ref{thm:master-beta-monge} (Master Hurwitz--Dyson $\beta$-K\"ahler--Monge--Birkhoff Identity \& Universal Petz Benignness):}
+Using the canonical KKS skew-Hermitian tangent generator $K_a(\rho) = V(\sigma \circ (V^\dagger H_a V))V^\dagger$ ($\sigma_{ij} = \sgn(\lambda_i - \lambda_j)$) together with the Hurwitz involution identity $\sum_{e \in \mathrm{ONB}(\F)} e q e = (2 - \beta)\bar{q}$, we derive an exact closed-form trace identity valid for \emph{every} matrix payoff $M \in \R^{d \times d}$ (symmetric or asymmetric!) and all three Hurwitz division algebras $\beta \in \{1, 2, 4\}$. For every strictly convex $\varphi \in C^2((0,\infty))$ ($\varphi'' > 0$), the Petz kernel $M_\varphi(\lambda_i, \lambda_q) = -\lambda_q\varphi(\lambda_i/\lambda_q)$ obeys strict Monge supermodularity $\Delta_{ij;rs}(M_\varphi) > 0$, instantly proving universal benignness ($\mu_c = 0$) in \emph{both} complex ($\beta = 2$) and quaternionic ($\beta = 4$) quantum mechanics---even on \emph{directed}, asymmetric weighted graphs!
+\item \textbf{Theorem~\ref{thm:pure-power-fidelity} (Exact Pure-State Hurwitz Power-Fidelity Threshold Law on $\FP^{d-1}$):}
+On $\FP^{d-1}$ ($\beta \in \{1, 2, 4\}$, $d \ge 2$), $T_{\FP^{d-1}, \phi}^{\mathrm{KKS}}(u) = 4(1-u)[(\beta - 2u)\phi'(u) + 2u(1-u)\phi''(u)]$. For $\phi(u) = u^p$, this reveals an exact Hurwitz power threshold: $\CP^{d-1}$ ($\beta = 2$) is benign for \emph{every} $p > 0$ (including concave Bures--Wasserstein $p = \frac{1}{2}$!) with exact critical boundary at log-fidelity $\phi(u) = \log u$ ($T \equiv 0$); $\HP^{d-1}$ ($\beta = 4$) is benign for \emph{every} $p > -1$, including $\log u$ ($T = 8(1-u)/u > 0$) and negative powers $-u^{-q}$ ($0 < q < 1$); while $\RP^{d-1}$ ($\beta = 1$) fails as $u \to 1^-$ for every $p > 0$ (and is strictly negative on all of $(0, 1)$ for Bures $p = \frac{1}{2}$).
+\item \textbf{Theorem~\ref{thm:qubit-bures-jsd} (Mixed Qubit Bures--Wasserstein \& Quantum Jensen--Shannon Benignness):}
+For mixed qubits ($d = 2$, arbitrary purity $r \in (0, 1]$), despite strict concavity in $\Tr(\rho_1\rho_2)$, we prove exact strictly positive $S^2$ conformal Hessian traces for both Bures root-fidelity $\sqrt{F}$ and Quantum Jensen--Shannon $-D_{\mathrm{JS}}$, proving $\mu_c = 0$ universally across all connected weighted graphs.
+\item \textbf{Theorem~\ref{thm:real-rebit-traps} (Universal Real-Rebit Obstruction: $\mu_c \ge \frac{3}{5}$):}
+In real quantum mechanics ($\beta = 1$, $\SO(d)$), placing a $C_5[K_m]$ blow-up rotation in the top adjacent spectral plane $(1, p+1)$ (where $\lambda_1 = \dots = \lambda_p > \lambda_{p+1} \ge \dots \ge \lambda_d > 0$) yields Morse--Bott strict local minima of $\sum w_{uv} D_\varphi(\rho_u\|\rho_v)$ certified by exact $2\times 2$ anti-periodic Fourier blocks over $\Q(\sqrt{5})[A, B, D]$, proving $\mu_c(\Orb_\lambda(\SO(d)), D_\varphi) \ge \frac{3}{5}$ for \emph{every} $d \ge 2$, \emph{every} non-scalar spectrum $\lambda$, and \emph{every} strictly convex Petz $f$-divergence $D_\varphi$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Master Synchronization Dichotomy across Hurwitz--Dyson Quantum State Orbits ($\beta \in \{1, 2, 4\}$) and Quantum Information Divergences (Theorems~\ref{thm:master-beta-monge}--\ref{thm:real-rebit-traps}).}
+\label{tab:master-dichotomy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Quantum Divergence / Payoff} & \textbf{Real Rebits $\SO(d)$ ($\beta = 1$)} & \textbf{Complex $\SU(d)$ ($\beta = 2$)} & \textbf{Quaternionic $\Sp(d)$ ($\beta = 4$)} & \textbf{Reference} \\
+\midrule
+Petz $f$-divergences $D_\varphi$ ($\varphi'' > 0$) & $\mu_c \ge \frac{3}{5}$ (all non-scalar $\lambda$) & $\mu_c = 0$ (all $\lambda$, directed!) & $\mu_c = 0$ (all $\lambda$, directed!) & Thms.~\ref{thm:master-beta-monge},~\ref{thm:real-rebit-traps} \\
+Umegaki KL, Reverse KL, Jeffreys, $\chi^2$, Hellinger & $\mu_c \ge \frac{3}{5}$ & $\mu_c = 0$ (universal) & $\mu_c = 0$ (universal) & Cor.~\ref{cor:petz-universal}, Thm.~\ref{thm:real-rebit-traps} \\
+Tsallis $T_\alpha$ ($\forall\,\alpha > 0$) \& Petz--R\'enyi $D_\alpha$ ($\alpha > 1$) & $\mu_c \ge \frac{3}{5}$ & $\mu_c = 0$ (universal) & $\mu_c = 0$ (universal) & Cor.~\ref{cor:petz-universal}, Thm.~\ref{thm:real-rebit-traps} \\
+Pure-state power fidelity $u^p$ on $\FP^{d-1}$ & Fails $\forall\, p > 0$ ($\mu_c \ge \frac{3}{5}$) & $\mu_c = 0$ $\forall\, p > 0$ ($p_c = 0$) & $\mu_c = 0$ $\forall\, p > -1$ ($p_c = -1$) & Thm.~\ref{thm:pure-power-fidelity} \\
+Pure-state Bures $\sqrt{F} = u^{1/2}$ on $\FP^{d-1}$ & $T = -4\sqrt{u}(1-u) < 0$ & $\mu_c = 0$ ($T = 2(1-u)^2/\sqrt{u}$) & $\mu_c = 0$ ($T = 2(1-u)(3-u)/\sqrt{u}$) & Thm.~\ref{thm:pure-power-fidelity} \\
+Pure-state log-fidelity $\log F$ on $\FP^{d-1}$ & $T = -4(1-u)/u < 0$ & Critical ($T \equiv 0$) & $\mu_c = 0$ ($T = 8(1-u)/u > 0$) & Thm.~\ref{thm:pure-power-fidelity} \\
+Mixed qubit ($d=2$, $r \in (0,1]$) Bures $\sqrt{F}$ & $\mu_c \ge \frac{3}{5}$ ($S^1$ traps) & $\mu_c = 0$ ($S^2$, $\forall\, r \in (0, 1]$) & $\mu_c = 0$ ($\HP^1 \cong S^4$) & Thm.~\ref{thm:qubit-bures-jsd} \\
+Mixed qubit ($d=2$, $r \in (0,1]$) Quantum JSD & $\mu_c \ge \frac{3}{5}$ ($S^1$ traps) & $\mu_c = 0$ ($S^2$, $\forall\, r \in (0, 1]$) & $\mu_c = 0$ & Thm.~\ref{thm:qubit-bures-jsd} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Setup: Hurwitz Density-Matrix Orbits and Second-Variation Certificate}\label{sec:setup}
+
+Let $\F \in \{\R, \C, \Hq\}$ be one of the three associative normed division algebras over $\R$, of real dimension $\beta = \dim_{\R}\F \in \{1, 2, 4\}$, equipped with its canonical real orthonormal basis $\mathrm{ONB}(\F)$ ($\{1\}$ for $\R$, $\{1, i\}$ for $\C$, $\{1, i, j, k\}$ for $\Hq$) and standard conjugation $q \mapsto \bar{q}$ ($|q|^2 = q\bar{q} = \bar{q}q$). Let $\Herm_d(\F) := \{H \in \F^{d\times d} : H^\dagger = H\}$ be the Euclidean space of $d\times d$ $\F$-Hermitian matrices with real inner product $\langle A, B \rangle_{\F} := \ReOp\Tr_{\F}(A B)$ (for $\F = \Hq$, identifying $\Hq^{d\times d}$ with $\{M \in \C^{2d\times 2d} : J M^* J^\top = M\}$ yields $\Tr_{\Hq}(M) = \frac{1}{2}\Tr_{\C}(M)$). The compact unitary group $\Ugrp_d(\F) := \{U \in \F^{d\times d} : U^\dagger U = I_d\}$ is $\mathrm{O}(d)$ (with identity component $\SO(d)$) for $\beta = 1$, $\Ugrp(d)$ (action identical to $\SU(d)$) for $\beta = 2$, and $\Sp(d)$ for $\beta = 4$.
+
+Given a fixed strictly positive probability spectrum $\lambda = (\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_d > 0)$ with $\sum_{i=1}^d \lambda_i = 1$ (or allowing zero eigenvalues for pure/rank-$r$ states), the isospectral quantum state orbit is
+\[
+\Orb_\lambda(\Ugrp_d(\F)) \;:=\; \bigl\{U \diag(\lambda) U^\dagger : U \in \Ugrp_d(\F)\bigr\} \;\subset\; \Herm_d(\F).
+\]
+Two states $\rho_1 = U_1 \diag(\lambda) U_1^\dagger$ and $\rho_2 = U_2 \diag(\lambda) U_2^\dagger$ in $\Orb_\lambda(\Ugrp_d(\F))$ have relative unitary $U := U_1^\dagger U_2 \in \Ugrp_d(\F)$ and doubly stochastic eigenbasis overlap matrix $P_{iq} := |U_{iq}|^2 = \ReOp\Tr_{\F}(\Pi_i(\rho_1)\Pi_q(\rho_2))$, where $\Pi_i(\rho_1) = U_1 e_i e_i^\dagger U_1^\dagger$ and $\Pi_q(\rho_2) = U_2 e_q e_q^\dagger U_2^\dagger$ are the rank-$1$ eigenprojectors (when $\lambda$ has degeneracies, $\sum_{i \in B_a, q \in B_b} P_{iq}$ depends only on the eigenspace blocks). Notice that $\rho_1 = \rho_2$ if and only if $P_{iq} = 0$ whenever $\lambda_i \neq \lambda_q$.
+
+\begin{lemma}[Hurwitz Involution Identity and Second-Variation Strict-Saddle Criterion]\label{lem:hurwitz-criterion}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(i)}] \textbf{Hurwitz involution sum:} For every $\F \in \{\R, \C, \Hq\}$ ($\beta \in \{1, 2, 4\}$) and every $q \in \F$,
+\begin{equation}\label{eq:hurwitz-inv}
+\sum_{e \in \mathrm{ONB}(\F)} e\,q\,e \;=\; (2 - \beta)\,\bar{q}.
+\end{equation}
+\item[\textup{(ii)}] \textbf{Metric-free strict-saddle criterion:} Let $\mathcal{E}(\rho) = \sum_{u,v \in V} w_{uv}\,\Phi(\rho_u, \rho_v)$ be a $C^2$ pairwise objective on $\Orb_\lambda(\Ugrp_d(\F))^n$ with nonnegative weights $w_{uv} \ge 0$ whose underlying undirected graph is connected (we do \emph{not} assume $w_{uv} = w_{vu}$ or $\Phi(\rho_1, \rho_2) = \Phi(\rho_2, \rho_1)$!). Suppose there exists a finite family of smooth tangent vector fields $\{X_a\}_{a=1}^m$ on $\Orb_\lambda(\Ugrp_d(\F))$, generating smooth curves $\gamma_a(\rho; t) \in \Orb_\lambda(\Ugrp_d(\F))$ with $\gamma_a(\rho; 0) = \rho$, such that the summed pairwise second variation satisfies
+\begin{equation}\label{eq:pair-strict-pos}
+T_\Phi(\rho_1, \rho_2) \;:=\; \sum_{a=1}^m \frac{d^2}{dt^2}\Big|_{t=0} \Phi\bigl(\gamma_a(\rho_1; t),\, \gamma_a(\rho_2; t)\bigr) \;>\; 0 \qquad \forall\,\rho_1 \neq \rho_2.
+\end{equation}
+Then every non-synchronized critical point $\rho = (\rho_1, \dots, \rho_n)$ of $\mathcal{E}$ ($\nabla \mathcal{E}(\rho) = 0$, not all $\rho_u$ equal) is a \emph{strict saddle} of $\mathcal{E}$ (admitting a direction of strictly positive second derivative); hence $\mathcal{E}$ has no spurious local maxima ($\mu_c = 0$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), direct verification on $\mathrm{ONB}(\F)$ gives: for $\beta = 1$, $1\cdot q\cdot 1 = q = (2-1)\bar{q}$; for $\beta = 2$ with $q = q_0 + i q_1$, $1\cdot q\cdot 1 + i\cdot q\cdot i = q - q = 0 = (2-2)\bar{q}$; for $\beta = 4$ with $q = q_0 + i q_1 + j q_2 + k q_3$, $1q1 = (q_0, q_1, q_2, q_3)$, $iqi = (-q_0, -q_1, q_2, q_3)$, $jqj = (-q_0, q_1, -q_2, q_3)$, $kqk = (-q_0, q_1, q_2, -q_3)$, whose sum is $(-2q_0, 2q_1, 2q_2, 2q_3) = -2\bar{q} = (2-4)\bar{q}$.
+
+For~(ii), let $\rho$ be a non-synchronized critical point of $\mathcal{E}$. Since the underlying undirected graph is connected and not all $\rho_u$ are equal, there exists at least one edge $(u_0, v_0)$ with $w_{u_0 v_0} > 0$ and $\rho_{u_0} \neq \rho_{v_0}$. Because $\nabla \mathcal{E}(\rho) = 0$, the first-order chain-rule terms $\langle \nabla \mathcal{E}(\rho), \ddot{\gamma}_a(0)\rangle$ vanish identically for every smooth curve $\Gamma_a(t) := (\gamma_a(\rho_1; t), \dots, \gamma_a(\rho_n; t)) \in \Orb_\lambda^n$, so
+\begin{align*}
+\sum_{a=1}^m \Hess\mathcal{E}(\rho)\bigl[\dot{\Gamma}_a(0), \dot{\Gamma}_a(0)\bigr]
+&= \sum_{a=1}^m \frac{d^2}{dt^2}\Big|_{t=0}\mathcal{E}(\Gamma_a(t)) \\
+&= \sum_{u,v} w_{uv}\,T_\Phi(\rho_u, \rho_v)
+\;\ge\; w_{u_0 v_0}\,T_\Phi(\rho_{u_0}, \rho_{v_0}) \;>\; 0,
+\end{align*}
+since $T_\Phi(\rho_u, \rho_u) = 0$ whenever $\rho_u = \rho_v$ by invariance of $\Phi$ under identical curves $\gamma_a(\rho_u; t) = \gamma_a(\rho_v; t)$. Hence at least one $a$ satisfies $\Hess\mathcal{E}(\rho)[\dot{\Gamma}_a(0), \dot{\Gamma}_a(0)] > 0$, proving $\rho$ is a strict saddle.
+\end{proof}
+
+\section{Theorem 1: Master Hurwitz--Dyson \texorpdfstring{$\beta$}{beta}-K\"ahler--Monge--Birkhoff Identity and Universal Petz Benignness}\label{sec:master-beta}
+
+We now construct the canonical KKS tangent family on $\Orb_\lambda(\Ugrp_d(\F))$ and prove our central identity. Let $\{H_a\}_{a=1}^{d + \beta\binom{d}{2}}$ be any orthonormal basis of $\Herm_d(\F)$ under $\langle A, B \rangle_{\F} = \ReOp\Tr_{\F}(AB)$. For any state $\rho = V\diag(\lambda)V^\dagger \in \Orb_\lambda(\Ugrp_d(\F))$, define the sign matrix $\sigma_{ij} := \sgn(\lambda_i - \lambda_j) \in \{-1, 0, +1\}$ (so $\sigma_{ji} = -\sigma_{ij}$ and $\sigma_{ij} = 0$ whenever $\lambda_i = \lambda_j$), and define the skew-Hermitian generator
+\begin{equation}\label{eq:kks-gen}
+K_a(\rho) \;:=\; V\bigl(\sigma \circ (V^\dagger H_a V)\bigr)V^\dagger \;\in\; \mathfrak{u}_d(\F),
+\qquad
+\gamma_a(\rho; t) \;:=\; e^{t K_a(\rho)}\,\rho\,e^{-t K_a(\rho)} \;\in\; \Orb_\lambda(\Ugrp_d(\F)),
+\end{equation}
+where $\circ$ denotes entrywise (blockwise for $\F = \Hq$) multiplication by the real scalar $\sigma_{ij}$. Because $V^\dagger H_a V$ is $\F$-Hermitian and $\sigma$ is real skew-symmetric, $K_a(\rho)^\dagger = -K_a(\rho)$, and because $\sigma$ is constant on each eigenspace block of $\lambda$, $K_a(\rho)$ depends \emph{only} on $\rho$ (independent of the choice of eigenbasis $V$ within any degenerate eigenspace!) and varies smoothly on $\Orb_\lambda(\Ugrp_d(\F))$. In complex quantum mechanics ($\beta = 2$), $K_a(\rho)$ is precisely the K\"ahler complex-structure rotation $J(\Pi_{T_\rho \Orb_\lambda}(H_a))$ of the Kirillov--Kostant--Souriau (KKS) symplectic structure!
+
+\begin{theorem}[Master Hurwitz--Dyson $\beta$-K\"ahler--Monge--Birkhoff Identity]\label{thm:master-beta-monge}
+Let $\F \in \{\R, \C, \Hq\}$ ($\beta \in \{1, 2, 4\}$), let $\lambda = (\lambda_1 \ge \dots \ge \lambda_d > 0)$, and let $M \in \R^{d \times d}$ be \emph{any} real matrix respecting eigenspace degeneracies ($M_{iq} = M_{jq}$ whenever $\lambda_i = \lambda_j$, and $M_{iq} = M_{ir}$ whenever $\lambda_q = \lambda_r$). Define the spectral payoff $\Phi_M(\rho_1, \rho_2) := \sum_{i,q=1}^d M_{iq}\,P_{iq}$, where $P_{iq} = |U_{iq}|^2$ is the doubly stochastic overlap matrix between $\rho_1 = U_1\diag(\lambda)U_1^\dagger$ and $\rho_2 = U_2\diag(\lambda)U_2^\dagger$ ($U = U_1^\dagger U_2$). Then the summed second variation under the canonical KKS family~\eqref{eq:kks-gen} satisfies the exact identity
+\begin{equation}\label{eq:master-beta-identity}
+T_{M, \beta}^{\mathrm{KKS}}(\rho_1, \rho_2)
+\;=\; 4\beta \sum_{\substack{i < j,\; r < s \\ \lambda_i > \lambda_j,\; \lambda_r > \lambda_s}} \Delta_{ij; rs}(M)\,P_{is} P_{jr}
+\;+\; 4(\beta - 2) \sum_{\substack{i < j \\ \lambda_i > \lambda_j}} \sum_{k=1}^{d-1} \Delta_{ij;\, k, k+1}(M)\,\bigl\|(Q_k)_{ji}\bigr\|_{\F}^2,
+\end{equation}
+where $\Delta_{ij; rs}(M) := M_{ir} - M_{is} - M_{jr} + M_{js}$ is the Monge mixed difference, $Q_k := \sum_{r=1}^k \Pi_r(\rho_2)$ is the cumulative rank-$k$ spectral projector of $\rho_2$, and $(Q_k)_{ji} = \langle u_j, Q_k u_i \rangle_{\F}$ is its $(j, i)$ entry in the $\rho_1$-eigenbasis (with $\|(Q_k)_{ji}\|_{\F}^2 = \frac{1}{2}\|Q_k[2j:2j+2,\, 2i:2i+2]\|_F^2$ for $\F = \Hq$).
+
+Moreover, if $M$ is strictly supermodular (strict Monge) across distinct eigenspaces---i.e.\ $\Delta_{ij; rs}(M) > 0$ whenever $\lambda_i > \lambda_j$ and $\lambda_r > \lambda_s$---then for both $\beta = 2$ ($\SU(d)$) and $\beta = 4$ ($\Sp(d)$),
+\[
+T_{M, \beta}^{\mathrm{KKS}}(\rho_1, \rho_2) \;\ge\; 4\beta \sum_{\lambda_i > \lambda_j,\; \lambda_r > \lambda_s} \Delta_{ij; rs}(M)\,P_{is} P_{jr} \;\ge\; 0,
+\]
+with equality \emph{if and only if} $\rho_1 = \rho_2$.
+\end{theorem}
+
+\begin{proof}
+By linearity of both sides of~\eqref{eq:master-beta-identity} in $M$ (every block-constant matrix $M$ is a finite linear combination of rank-$1$ block-constant matrices $M_{iq} = x_i y_q$ with $x_i = x_j$ whenever $\lambda_i = \lambda_j$ and $y_r = y_s$ whenever $\lambda_r = \lambda_s$), it suffices to prove~\eqref{eq:master-beta-identity} for $M_{iq} = x_i y_q$, where $\Phi_M(\rho_1, \rho_2) = \ReOp\Tr_{\F}(X_1 Y_2)$ with $X_1 = U_1\diag(x)U_1^\dagger$ and $Y_2 = U_2\diag(y)U_2^\dagger$. By $\Ugrp_d(\F)$-invariance, work in the $\rho_1$-eigenbasis so $U_1 = I_d$, $U_2 = U$, $X_1 = \diag(x)$, and $Y_2 = U\diag(y)U^\dagger$.
+
+For each basis element $H_a \in \mathrm{ONB}(\Herm_d(\F))$, writing $K_1 = K_a(\rho_1)$ and $K_2 = K_a(\rho_2)$, we have $\dot{X}_1 = [K_1, X_1]$, $\ddot{X}_1 = [K_1, [K_1, X_1]]$, $\dot{Y}_2 = [K_2, Y_2]$, $\ddot{Y}_2 = [K_2, [K_2, Y_2]]$, and
+\[
+T_{x y^\top, \beta}^{\mathrm{KKS}} \;=\; \underbrace{\sum_a \ReOp\Tr_{\F}(\ddot{X}_1 Y_2)}_{t_1}
+\;+\; \underbrace{2\sum_a \ReOp\Tr_{\F}(\dot{X}_1 \dot{Y}_2)}_{t_2}
+\;+\; \underbrace{\sum_a \ReOp\Tr_{\F}(X_1 \ddot{Y}_2)}_{t_3}.
+\]
+We evaluate $t_1, t_3$ and $t_2$ in closed form using the canonical basis of $\Herm_d(\F)$ consisting of diagonal units $E_{ii}$ ($1 \le i \le d$) and off-diagonal pairs $E_{ij}^{(e)} := \frac{1}{\sqrt{2}}(e\,e_i e_j^\dagger + \bar{e}\,e_j e_i^\dagger)$ ($1 \le i < j \le d$, $e \in \mathrm{ONB}(\F)$).
+
+\emph{Step 1 (Evaluation of $t_1$ and $t_3$).} In the $\rho_1$-eigenbasis, $(K_1)_{ij} = \sigma_{ij} (H_a)_{ij}$ and $(\dot{X}_1)_{ij} = -(x_i - x_j)\sigma_{ij}(H_a)_{ij}$. Consequently,
+\[
+(\ddot{X}_1)_{ik} \;=\; \sum_{j=1}^d \Bigl(\sigma_{ij}(H_a)_{ij}\bigl(-(x_j - x_k)\sigma_{jk}(H_a)_{jk}\bigr) - \bigl(-(x_i - x_j)\sigma_{ij}(H_a)_{ij}\bigr)\sigma_{jk}(H_a)_{jk}\Bigr).
+\]
+Summing over the basis $\{E_{pp}, E_{pq}^{(e)}\}$: for $i \neq k$, no single basis element has both $(H_a)_{ij} \neq 0$ and $(H_a)_{jk} \neq 0$, so $(\sum_a \ddot{X}_1)_{ik} = 0$ identically! For $i = k$, each off-diagonal $j \neq i$ contributes $\beta$ basis elements $E_{ij}^{(e)}$ with $|(H_a)_{ij}|^2 = \frac{1}{2}$, yielding
+\[
+\Bigl(\sum_a \ddot{X}_1\Bigr)_{ii} \;=\; -\beta \sum_{j=1}^d \sigma_{ij}^2 (x_i - x_j).
+\]
+Hence $t_1 = -\beta \sum_{i,j,q} \sigma_{ij}^2 (x_i - x_j) y_q P_{iq}$. Since $\sum_r P_{jr} = 1$, multiplying by $\sum_r P_{jr}$ and antisymmetrizing under $(i, q) \leftrightarrow (j, r)$ (renaming $q \to s$) gives
+\[
+t_1 \;=\; \frac{\beta}{2}\sum_{i,j,r,s} \sigma_{ij}^2 (x_i - x_j)(y_r - y_s) P_{is} P_{jr}.
+\]
+By identical symmetry in the $\rho_2$-eigenbasis,
+\[
+t_3 \;=\; \frac{\beta}{2}\sum_{i,j,r,s} \sigma_{rs}^2 (x_i - x_j)(y_r - y_s) P_{is} P_{jr}.
+\]
+
+\emph{Step 2 (Exact evaluation of $t_2$ via the Hurwitz involution identity).} Define the self-adjoint linear operators $\mathcal{L}_1(H) := [K_H(\rho_1), X_1]$ and $\mathcal{L}_2(H) := [K_H(\rho_2), Y_2]$ on $\Herm_d(\F)$. Explicitly, $\mathcal{L}_1(E_{pp}) = 0$, $\mathcal{L}_1(E_{ij}^{(e)}) = -(x_i - x_j)\sigma_{ij}\,E_{ij}^{(e)}$ ($i < j$), and $\mathcal{L}_2(H) = -\sum_{r,s=1}^d (y_r - y_s)\sigma_{rs}\,\Pi_r H \Pi_s$ where $\Pi_r = \Pi_r(\rho_2)$. By Parseval's identity in $\Herm_d(\F)$,
+\[
+t_2 \;=\; 2\Tr_{\Herm_d(\F)}(\mathcal{L}_1 \circ \mathcal{L}_2)
+\;=\; 2 \sum_{i < j} (x_i - x_j)\sigma_{ij} \sum_{r,s=1}^d (y_r - y_s)\sigma_{rs} \sum_{e \in \mathrm{ONB}(\F)} \ReOp\Tr_{\F}\bigl(\Pi_r E_{ij}^{(e)} \Pi_s E_{ij}^{(e)}\bigr).
+\]
+Expanding $E_{ij}^{(e)} = \frac{1}{\sqrt{2}}(e\,e_i e_j^\dagger + \bar{e}\,e_j e_i^\dagger)$ and writing $(\Pi_r)_{pq} = U_{pr} \bar{U}_{qr}$ (noting $(\Pi_r)_{ii} = P_{ir} \in \R$ is real scalar!), we obtain
+\begin{align*}
+\sum_{e \in \mathrm{ONB}(\F)} &\ReOp\Tr_{\F}\bigl(\Pi_r E_{ij}^{(e)} \Pi_s E_{ij}^{(e)}\bigr) \\
+&= \frac{1}{2}\sum_{e} \ReOp\Bigl((P_{jr} P_{is} + P_{ir} P_{js}) |e|^2
+  + (\Pi_r)_{ji}\, e\, (\Pi_s)_{ji}\, e + (\Pi_r)_{ij}\,\bar{e}\,(\Pi_s)_{ij}\,\bar{e}\Bigr) \\
+&= \frac{\beta}{2}(P_{is} P_{jr} + P_{ir} P_{js}) + (2 - \beta)\ReOp\Tr_{\F}\bigl((\Pi_r)_{ji}\,(\Pi_s)_{ij}\bigr),
+\end{align*}
+where the second equality applies Lemma~\ref{lem:hurwitz-criterion}(i): $\sum_e e\,(\Pi_s)_{ji}\,e = (2-\beta)\overline{(\Pi_s)_{ji}} = (2-\beta)(\Pi_s)_{ij}$!
+
+\emph{Step 3 (K\"ahler cancellation and cumulative-projector sum-of-squares).} Substituting the $\frac{\beta}{2}(P_{is}P_{jr} + P_{ir}P_{js})$ part into $t_2$ and noting that $(y_r - y_s)\sigma_{rs}$ is symmetric in $(r, s)$ (so $P_{ir} P_{js}$ and $P_{is} P_{jr}$ give identical sums!) yields
+\[
+t_2^{\mathrm{direct}} \;=\; \beta \sum_{i,j,r,s} (x_i - x_j)(y_r - y_s)\,\sigma_{ij}\sigma_{rs}\, P_{is} P_{jr}.
+\]
+Combining $t_1 + t_3 + t_2^{\mathrm{direct}}$ gives the perfect-square K\"ahler factorization
+\[
+t_1 + t_3 + t_2^{\mathrm{direct}}
+\;=\; \frac{\beta}{2}\sum_{i,j,r,s} (x_i - x_j)(y_r - y_s)\bigl(\sigma_{ij} + \sigma_{rs}\bigr)^2 P_{is} P_{jr}.
+\]
+Now inspect $(\sigma_{ij} + \sigma_{rs})^2$: whenever $\sigma_{ij}$ and $\sigma_{rs}$ have \emph{opposite signs} ($\lambda_i > \lambda_j$ and $\lambda_r < \lambda_s$, or vice versa), $(\sigma_{ij} + \sigma_{rs})^2 = (+1 - 1)^2 = 0$ identically! Whenever $\lambda_i = \lambda_j$ or $\lambda_r = \lambda_s$, $(x_i - x_j)(y_r - y_s) = 0$. The \emph{only} surviving terms are $(\lambda_i > \lambda_j, \lambda_r > \lambda_s)$ and its mirror $(\lambda_i < \lambda_j, \lambda_r < \lambda_s)$, both with $(\sigma_{ij} + \sigma_{rs})^2 = 4$, which combine (each pair counted twice) to give
+\[
+t_1 + t_3 + t_2^{\mathrm{direct}} \;=\; 4\beta \sum_{\lambda_i > \lambda_j,\; \lambda_r > \lambda_s} (x_i - x_j)(y_r - y_s)\, P_{is} P_{jr}.
+\]
+
+Finally, consider the $(2 - \beta)$ cross term in $t_2$. Fix $i < j$ with $\lambda_i > \lambda_j$ (so $\sigma_{ij} = +1$). Because $\sum_{r=1}^d \Pi_r = I_d$, we have $\sum_{r=1}^d (\Pi_r)_{ji} = 0$ for $i \neq j$. Write the symmetric kernel $(y_r - y_s)\sigma_{rs} = (y_r - y_s)\sgn(s - r)$ as a telescopic sum of step functions across cuts $k = 1, \dots, d-1$:
+\[
+(y_r - y_s)\sgn(s - r) \;=\; \sum_{k=1}^{d-1} (y_k - y_{k+1})\bigl(\mathbf{1}_{r \le k} + \mathbf{1}_{s \le k} - 2\,\mathbf{1}_{r \le k}\,\mathbf{1}_{s \le k}\bigr)
+\]
+(check: if $r \le s$, the summand equals $+1$ for $r \le k < s$ and $0$ otherwise, telescoping to $y_r - y_s$; if $r > s$, it is symmetric!). Multiplying by $(\Pi_r)_{ji}(\Pi_s)_{ij}$ and summing over all $r, s$: the $\mathbf{1}_{r \le k}$ and $\mathbf{1}_{s \le k}$ terms vanish identically because $\sum_s (\Pi_s)_{ij} = 0$ and $\sum_r (\Pi_r)_{ji} = 0$! Only the $-2\,\mathbf{1}_{r \le k}\,\mathbf{1}_{s \le k}$ term survives, giving
+\[
+\sum_{r,s=1}^d (y_r - y_s)\sigma_{rs}\,\ReOp\Tr_{\F}\bigl((\Pi_r)_{ji}(\Pi_s)_{ij}\bigr)
+\;=\; -2 \sum_{k=1}^{d-1} (y_k - y_{k+1})\,\bigl\|(Q_k)_{ji}\bigr\|_{\F}^2,
+\]
+since $\sum_{r \le k} (\Pi_r)_{ji} = (Q_k)_{ji}$ and $\ReOp\Tr_{\F}((Q_k)_{ji}(Q_k)_{ij}) = \|(Q_k)_{ji}\|_{\F}^2$! Multiplying by $2(x_i - x_j)(2 - \beta)$ yields $+4(\beta - 2)(x_i - x_j)(y_k - y_{k+1})\|(Q_k)_{ji}\|_{\F}^2$. Summing over the linear decomposition of an arbitrary $M \in \R^{d \times d}$ replaces $(x_i - x_j)(y_r - y_s)$ by $\Delta_{ij; rs}(M)$ and $(x_i - x_j)(y_k - y_{k+1})$ by $\Delta_{ij;\, k, k+1}(M)$, proving~\eqref{eq:master-beta-identity}!
+
+\emph{Step 4 (Strict positivity characterization for $\beta \in \{2, 4\}$).} Suppose $\Delta_{ij; rs}(M) > 0$ whenever $\lambda_i > \lambda_j, \lambda_r > \lambda_s$. For $\beta \in \{2, 4\}$, both terms in~\eqref{eq:master-beta-identity} are nonnegative (noting that if $\lambda_k = \lambda_{k+1}$, then $\Delta_{ij;\,k,k+1}(M) = 0$). If $T_{M, \beta}^{\mathrm{KKS}}(\rho_1, \rho_2) = 0$, then $P_{is} P_{jr} = 0$ for all $\lambda_i > \lambda_j$ and $\lambda_r > \lambda_s$. Let $B_1 = \{1, \dots, m_1\}$ be the top eigenspace block ($\lambda_i = \lambda_1$). If $P_{is} > 0$ for some $i \in B_1$ and $s \notin B_1$ (so $\lambda_1 > \lambda_s$), then since $\sum_{r \in B_1, j} P_{jr} = m_1$ and $\sum_{r \in B_1, j \in B_1} P_{jr} = \sum_{j \in B_1}(1 - \sum_{s \notin B_1} P_{js}) < m_1$, there must exist $j \notin B_1$ and $r \in B_1$ with $P_{jr} > 0$---giving $\lambda_i > \lambda_j$, $\lambda_r > \lambda_s$, and $P_{is} P_{jr} > 0$, a contradiction! Hence $P_{is} = 0$ for all $i \in B_1, s \notin B_1$. Inducting down the distinct eigenspace blocks shows $P_{is} = 0$ whenever $\lambda_i \neq \lambda_s$, i.e.\ $\rho_1 = \rho_2$.
+\end{proof}
+
+\begin{corollary}[Universal Petz Quantum $f$-Divergence Benignness in Complex and Quaternionic Quantum Mechanics]\label{cor:petz-universal}
+Let $\F \in \{\C, \Hq\}$ ($\beta \in \{2, 4\}$), let $\lambda = (\lambda_1 \ge \dots \ge \lambda_d > 0)$ be any positive spectrum, and let $\varphi \in C^2((0, \infty))$ be \emph{any} strictly convex function ($\varphi''(t) > 0$ for all $t > 0$). Let $G = (V, E, w)$ be any weighted directed or undirected graph ($w_{uv} \ge 0$) whose underlying undirected graph is connected. Then every non-synchronized critical point of
+\[
+\mathcal{E}_{D_\varphi}(\rho) \;:=\; \sum_{u,v \in V} w_{uv}\,D_\varphi(\rho_u \| \rho_v)
+\]
+on $\Orb_\lambda(\Ugrp_d(\F))^n$ is a strict saddle; hence $\mu_c(\Orb_\lambda(\SU(d)), D_\varphi) = 0$ and $\mu_c(\Orb_\lambda(\Sp(d)), D_\varphi) = 0$. In particular, synchronization under Umegaki quantum relative entropy ($\varphi(t) = t\log t$), reverse KL ($-\log t$), Jeffreys KL, quantum $\chi^2$ ($(t-1)^2$), symmetric $\chi^2$ ($(t-1)^2/(t+1)$), quantum Hellinger ($(\sqrt{t}-1)^2$), all Tsallis divergences $T_\alpha(\rho_u\|\rho_v) = \frac{Q_\alpha - 1}{\alpha - 1}$ ($\forall\,\alpha \in (0, \infty)$), and all logarithmic Petz--R\'enyi divergences $D_\alpha(\rho_u\|\rho_v) = \frac{1}{\alpha - 1}\log Q_\alpha(\rho_u\|\rho_v)$ for every $\alpha > 1$ is universally benign.
+\end{corollary}
+
+\begin{proof}
+Minimizing $\mathcal{E}_{D_\varphi}$ is equivalent to maximizing $\sum_{u,v} w_{uv}\,\Phi_{M_\varphi}(\rho_u, \rho_v)$ with $M_\varphi(a, b) := -b\,\varphi(a/b)$. Direct differentiation gives
+\[
+\frac{\partial^2 M_\varphi(a, b)}{\partial a\,\partial b}
+\;=\; -\frac{\partial}{\partial b}\Bigl(\varphi'\!\left(\frac{a}{b}\right)\Bigr)
+\;=\; +\frac{a}{b^2}\,\varphi''\!\left(\frac{a}{b}\right) \;>\; 0 \qquad (\forall\,a, b > 0).
+\]
+Integrating over the rectangle $[\lambda_j, \lambda_i] \times [\lambda_s, \lambda_r]$ whenever $\lambda_i > \lambda_j$ and $\lambda_r > \lambda_s$ yields
+\[
+\Delta_{ij; rs}(M_\varphi) \;=\; \int_{\lambda_j}^{\lambda_i}\!\int_{\lambda_s}^{\lambda_r} \frac{a}{b^2}\,\varphi''\!\left(\frac{a}{b}\right) da\,db \;>\; 0.
+\]
+Hence Theorem~\ref{thm:master-beta-monge} and Lemma~\ref{lem:hurwitz-criterion}(ii) apply directly to $\mathcal{E}_{D_\varphi}$, including every Tsallis / Petz--R\'enyi affinity divergence $T_\alpha$ ($\varphi(t) = \frac{t^\alpha - 1}{\alpha - 1}$ has $\varphi''(t) = \alpha t^{\alpha - 2} > 0$ for all $\alpha > 0$!). Finally, for the logarithmic Petz--R\'enyi divergence $D_\alpha = \frac{1}{\alpha - 1}\log Q_\alpha$ with $\alpha > 1$, minimizing $D_\alpha$ is equivalent to maximizing $\psi(y) := -\frac{1}{\alpha - 1}\log(-y)$ at $y := -Q_\alpha < 0$; since $\psi'(y) = \frac{1}{(\alpha-1)(-y)} > 0$ and $\psi''(y) = \frac{1}{(\alpha-1)y^2} > 0$, the chain rule gives $T_{\psi(-Q_\alpha)}^{\mathrm{KKS}} = \psi'(-Q_\alpha)\,T_{-Q_\alpha}^{\mathrm{KKS}} + \psi''(-Q_\alpha)\sum_a (\dot{Q}_{\alpha,a})^2 \ge \psi'(-Q_\alpha)\,T_{-Q_\alpha}^{\mathrm{KKS}} > 0$ for all $\rho_1 \neq \rho_2$.
+\end{proof}
+
+\section{Theorem 2: Exact Pure-State Hurwitz Power-Fidelity Threshold Law on \texorpdfstring{$\FP^{d-1}$}{FP(d-1)}}\label{sec:pure}
+
+We now move beyond linear-in-$P$ Petz divergences to \emph{nonlinear} functions $\phi(u)$ of the Uhlmann--Jozsa pure-state fidelity $u = F(|\psi_1\rangle, |\psi_2\rangle) = \Tr_{\F}(P_1 P_2) = |\langle \psi_1|\psi_2\rangle|^2 \in [0, 1]$ on the projective spaces $\FP^{d-1} = \Orb_{(1,0,\dots,0)}(\Ugrp_d(\F))$ ($\beta \in \{1, 2, 4\}$, $d \ge 2$). Notably, the Bures--Wasserstein root-fidelity $\sqrt{F} = u^{1/2}$ is \emph{strictly concave} in $u$.
+
+\begin{theorem}[Exact Pure-State Hurwitz Power-Fidelity Threshold Law]\label{thm:pure-power-fidelity}
+Let $\F \in \{\R, \C, \Hq\}$ ($\beta \in \{1, 2, 4\}$) and $d \ge 2$. For any two pure states $P_1, P_2 \in \FP^{d-1}$ with fidelity $u = \Tr_{\F}(P_1 P_2) \in (0, 1)$ and any $\phi \in C^2((0, 1])$, the second variation of $\phi(\Tr_{\F}(P_1 P_2))$ under the canonical KKS tangent family $K_a(P) = [P, H_a]$ ($H_a \in \mathrm{ONB}(\Herm_d(\F))$) satisfies the exact identity
+\begin{equation}\label{eq:proj-phi-exact}
+T_{\FP^{d-1}, \phi}^{\mathrm{KKS}}(u) \;=\; 4(1 - u)\Bigl[(\beta - 2u)\,\phi'(u) \;+\; 2u(1 - u)\,\phi''(u)\Bigr].
+\end{equation}
+Specializing to power fidelities $\phi(u) = u^p$ ($p \in \R \setminus \{0\}$) and log-fidelity $\phi(u) = \log u$ yields
+\begin{align}
+T_{\FP^{d-1}, u^p}^{\mathrm{KKS}}(u) &\;=\; 4p\,u^{p-1}(1 - u)\Bigl[(\beta + 2p - 2) - 2p\,u\Bigr], \label{eq:proj-up}\\
+T_{\FP^{d-1}, \log u}^{\mathrm{KKS}}(u) &\;=\; \frac{4(\beta - 2)(1 - u)}{u}. \label{eq:proj-log}
+\end{align}
+Consequently, the exact Hurwitz power-fidelity benignness dichotomy holds across all $d \ge 2$ and all connected weighted graphs $G$:
+\begin{enumerate}
+\item[\textup{(i)}] \textbf{Complex pure states $\CP^{d-1}$ ($\beta = 2$):} $T_{\CP^{d-1}, u^p}^{\mathrm{KKS}}(u) = 8p^2 u^{p-1}(1 - u)^2 > 0$ for \emph{every} $p > 0$ (including concave Bures--Wasserstein $p = \frac{1}{2}$, where $T = 2(1-u)^2/\sqrt{u} > 0$). Every non-synchronized local extremum of $\sum w_{ij} F(|\psi_i\rangle, |\psi_j\rangle)^p$ ($p > 0$) is ruled out: for $p \ge 1$ every non-synchronized critical point is a strict saddle; for $p \in (0, 1)$ every non-synchronized critical point with $u_{ij} > 0$ on all edges is a strict saddle, and no configuration with an orthogonal edge $u_{ij} = 0$ can be a local maximum (its radial one-sided directional derivative is $+\infty$). Thus $\mu_c(\CP^{d-1}, u^p) = 0$ for all $p > 0$, with exact critical threshold $p_c(2) = 0$ ($\phi(u) = \log u \implies T \equiv 0$).
+\item[\textup{(ii)}] \textbf{Quaternionic pure states $\HP^{d-1}$ ($\beta = 4$):} $T_{\HP^{d-1}, u^p}^{\mathrm{KKS}}(u) = 8p u^{p-1}(1 - u)(1 + p(1 - u)) > 0$ for \emph{every} $p > 0$, AND for log-fidelity $\phi(u) = \log u$ ($T = 8(1-u)/u > 0$), AND for negative-power divergences $\phi(u) = -u^{-q}$ for \emph{every} $0 < q < 1$ ($T = 8q u^{-q-1}(1-u)(1 - q(1-u)) > 0$)! Thus $\mu_c(\HP^{d-1}, \phi) = 0$ down to the exact threshold $p_c(4) = -1$ (on the domain of non-orthogonal edges $u_{ij} > 0$).
+\item[\textup{(iii)}] \textbf{Real pure states $\RP^{d-1}$ ($\beta = 1$):} For \emph{every} $p > 0$, $\lim_{u \to 1^-}[(\beta + 2p - 2) - 2pu] = -1 < 0$; in particular, for Bures--Wasserstein $p = \frac{1}{2}$, $T_{\RP^{d-1}, \sqrt{u}}^{\mathrm{KKS}}(u) = -4\sqrt{u}(1-u) < 0$ on the entire interval $(0, 1)$, and $C_5[K_m]$ traps persist with $\mu_c(\RP^{d-1}, u^p) \ge \frac{3}{5}$ (for $p \ge \frac{1}{2}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By the chain rule, $T_{\FP^{d-1}, \phi}^{\mathrm{KKS}}(u) = \phi'(u)\sum_a \ddot{u}_a + \phi''(u)\sum_a (\dot{u}_a)^2$.
+For the $\phi'(u)$ coefficient, applying Theorem~\ref{thm:master-beta-monge} to $\lambda = (1, 0, \dots, 0)$ and $M_{11} = 1$ (all other $M_{iq} = 0$, so $\Delta_{1,j;\,1,s}(M) = 1$ for $j, s \ge 2$): we have $\sum_{j \ge 2} P_{j1} = 1 - u$, $\sum_{s \ge 2} P_{1s} = 1 - u$, and for $Q_1 = P_2$, $\sum_{j \ge 2} \|(P_2)_{j1}\|_{\F}^2 = \Tr_{\F}((I - P_1)P_2 P_1 P_2) = u(1 - u)$! Thus
+\[
+\sum_a \ddot{u}_a \;=\; 4\beta(1 - u)^2 + 4(\beta - 2)u(1 - u) \;=\; 4(1 - u)(\beta - 2u).
+\]
+For the $\phi''(u)$ coefficient, note that for a rank-$1$ projector $P$, $K_a(P) = [P, H_a]$ and $\dot{P}_a = [[P, H_a], P] = H_a P + P H_a - 2 P H_a P$. Hence
+\begin{align*}
+\dot{u}_a &= \ReOp\Tr_{\F}(\dot{P}_1 P_2 + P_1 \dot{P}_2) = \ReOp\Tr_{\F}\bigl(H_a\,W\bigr), \\
+W &:= 2(P_1 P_2 + P_2 P_1 - P_1 P_2 P_1 - P_2 P_1 P_2) \in \Herm_d(\F).
+\end{align*}
+By Parseval's identity in $\Herm_d(\F)$, $\sum_a (\dot{u}_a)^2 = \ReOp\Tr_{\F}(W^2)$. Working in the $2$-dimensional $\F$-subspace spanned by $|\psi_1\rangle$ and $|\psi_2\rangle$ where $P_1 = \begin{psmallmatrix} 1 & 0 \\ 0 & 0 \end{psmallmatrix}$ and $P_2 = \begin{psmallmatrix} u & \sqrt{u(1-u)} \\ \sqrt{u(1-u)} & 1-u \end{psmallmatrix}$, direct $2\times 2$ arithmetic gives
+\[
+W \;=\; 2\begin{pmatrix} 0 & (1-u)\sqrt{u(1-u)} \\ (1-u)\sqrt{u(1-u)} & 0 \end{pmatrix}
+\implies
+\sum_a (\dot{u}_a)^2 \;=\; \ReOp\Tr_{\F}(W^2) \;=\; 8 u (1 - u)^2,
+\]
+strictly independent of $\beta$ and $d \ge 2$! Combining both terms establishes~\eqref{eq:proj-phi-exact}, and direct differentiation of $u^p$ and $\log u$ gives~\eqref{eq:proj-up} and~\eqref{eq:proj-log}.
+
+Finally, for the orthogonal-edge check in~(i) when $p \in (0, 1)$: suppose $\rho = (P_1, \dots, P_n)$ has an edge $(u_0, v_0)$ with $w_{u_0 v_0} > 0$ and $u_{u_0 v_0} = \Tr(P_{u_0} P_{v_0}) = 0$. Rotating $P_{u_0}$ slightly toward $P_{v_0}$ along the geodesic $P_{u_0}(\varepsilon) = (\cos\varepsilon\,|\psi_{u_0}\rangle + \sin\varepsilon\,|\psi_{v_0}\rangle)(\text{h.c.})$ changes $u_{u_0 v_0}(\varepsilon) = \sin^2\varepsilon = \varepsilon^2 + O(\varepsilon^4)$, so $u_{u_0 v_0}(\varepsilon)^p = \varepsilon^{2p} + o(\varepsilon^{2p})$. Since $2p < 2$, for $p < \frac{1}{2}$ the increase $\varepsilon^{2p}$ dominates all $O(\varepsilon)$ smooth terms of other edges; for $p = \frac{1}{2}$ ($\sqrt{F}$), choosing the phase $e^{i\theta}$ in $\cos\varepsilon\,|\psi_{u_0}\rangle + e^{i\theta}\sin\varepsilon\,|\psi_{v_0}\rangle$ flips the sign of any $O(\varepsilon)$ linear drift from other edges while keeping $|\langle\psi_{u_0}(\varepsilon)|\psi_{v_0}\rangle| = |\sin\varepsilon| = +\varepsilon > 0$ invariant, guaranteeing a strictly increasing first-order direction! For $p \in (\frac{1}{2}, 1)$, $u^p$ is $C^1$ at $u = 0$ with $u(\varepsilon)^p = \varepsilon^{2p} \gg \varepsilon^2$, dominating all $O(\varepsilon^2)$ Hessian terms at any critical point! Thus no configuration with an orthogonal edge can ever be a local maximum for any $p \in (0, 1)$. (For $C_5[K_m]$ real traps in~(iii), see Theorem~\ref{thm:real-rebit-traps} and Remark~\ref{rem:rebit-bures}.)
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth,
+  height=6.2cm,
+  xlabel={Pure-state fidelity $u = |\langle \psi_1 | \psi_2 \rangle|^2 \in (0, 1)$},
+  ylabel={Normalized trace $u T_{\FP^{d-1},\phi}^{\mathrm{KKS}} / (4(1-u))$},
+  xmin=0.0, xmax=1.0,
+  ymin=-1.25, ymax=2.25,
+  grid=major,
+  grid style={dashed, gray!35},
+  axis lines=left,
+  legend style={
+    at={(0.5,1.04)},
+    anchor=south,
+    legend columns=2,
+    font=\scriptsize,
+    fill=white,
+    draw=gray!50,
+    column sep=8pt,
+    cells={anchor=west},
+  },
+  every axis label/.style={font=\small},
+  tick label style={font=\footnotesize},
+]
+  % Zero line separating benign (>0) from obstructed (<0)
+  \addplot[black, thick, dashed, domain=0.0:1.0, forget plot] {0};
+
+  % HP^{d-1} (beta=4) Bures p=1/2: (1/2) * sqrt(u) * (3 - u)
+  \addplot[purple!80!black, very thick, samples=100, domain=0.01:1.0] {0.5*sqrt(x)*(3 - x)};
+  \addlegendentry{{$\HP^{d-1}$ ($\beta=4$): Bures $\sqrt{F}$ ($p=\frac{1}{2}$)}}
+
+  % HP^{d-1} (beta=4) log-fidelity: constant +2 (since T = 8(1-u)/u => u*T/(4(1-u)) = 2)
+  \addplot[purple!60!blue, thick, densely dashed, domain=0.0:1.0] {2};
+  \addlegendentry{{$\HP^{d-1}$ ($\beta=4$): Log-Fidelity $\log F$ ($\equiv +2$)}}
+
+  % CP^{d-1} (beta=2) Bures p=1/2: (1/2) * sqrt(u) * (1 - u)
+  \addplot[blue!75!black, very thick, samples=100, domain=0.01:1.0] {0.5*sqrt(x)*(1 - x)};
+  \addlegendentry{{$\CP^{d-1}$ ($\beta=2$): Bures $\sqrt{F}$ ($p=\frac{1}{2}$; $>0$)}}
+
+  % CP^{d-1} (beta=2) log-fidelity: identically 0 (critical threshold!)
+  \addplot[blue!50!cyan, very thick, dotted, domain=0.0:1.0] {0};
+  \addlegendentry{{$\CP^{d-1}$ ($\beta=2$): Log-Fidelity $\log F$ (critical $\equiv 0$)}}
+
+  % RP^{d-1} (beta=1) Bures p=1/2: -u^(3/2)
+  \addplot[red!75!black, very thick, dashdotted, samples=100, domain=0.01:1.0] {-x*sqrt(x)};
+  \addlegendentry{{$\RP^{d-1}$ ($\beta=1$): Bures $\sqrt{F}$ ($< 0$ on $(0,1)$)}}
+
+  % RP^{d-1} (beta=1) log-fidelity: constant -1
+  \addplot[red!55!orange, thick, densely dotted, domain=0.0:1.0] {-1};
+  \addlegendentry{{$\RP^{d-1}$ ($\beta=1$): Log-Fidelity $\log F$ ($\equiv -1$)}}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact Hurwitz pure-state normalized conformal Hessian trace $\frac{u}{4(1-u)} T_{\FP^{d-1}, \phi}^{\mathrm{KKS}}(u)$ across $\beta \in \{1, 2, 4\}$ (Theorem~\ref{thm:pure-power-fidelity}). Complex $\CP^{d-1}$ ($\beta = 2$) remains strictly positive for concave Bures root-fidelity $\sqrt{F}$ and hits the exact critical boundary $0$ at $\log F$; quaternionic $\HP^{d-1}$ ($\beta = 4$) remains strictly positive even for $\log F$ ($+2$) and negative powers down to $p_c = -1$; real $\RP^{d-1}$ ($\beta = 1$) is strictly negative throughout $(0, 1)$ for both.}
+\label{fig:pure-thresholds}
+\end{figure}
+
+\section{Theorem 3: Mixed-State Qubit Bures--Wasserstein and Quantum Jensen--Shannon Benignness}\label{sec:qubit-bures}
+
+For mixed states of arbitrary purity ($0 < r \le 1$), both the Bures--Wasserstein root-fidelity $\sqrt{F(\rho_1, \rho_2)}$ and the Quantum Jensen--Shannon divergence $-D_{\mathrm{JS}}(\rho_1, \rho_2)$ are non-Petz, nonlinear spectral functionals. We prove that for mixed qubits ($d = 2$, Bloch sphere $\Orb_{(1+r)/2,(1-r)/2}(\SU(2)) \cong S^2$), \emph{both} remain universally benign across every connected weighted graph and every purity $r \in (0, 1]$.
+
+\begin{theorem}[Universal Benignness of Mixed-Qubit Bures--Wasserstein and Quantum Jensen--Shannon Synchronization]\label{thm:qubit-bures-jsd}
+Let $\Orb_r(\SU(2)) = \bigl\{\rho(\vec{u}) = \frac{1}{2}(I_2 + r\,\vec{u}\cdot\vec{\sigma}) : \vec{u} \in S^2\bigr\}$ be the isospectral orbit of mixed qubits of purity $r \in (0, 1]$, and let $t := \langle \vec{u}_1, \vec{u}_2 \rangle \in [-1, 1]$. Under the standard conformal vector field $v_a(\vec{u}) = e_a - \langle e_a, \vec{u}\rangle \vec{u}$ ($a = 1, 2, 3$) on $S^2$, any interaction $\phi(t)$ satisfies $T_{S^2, \phi}(t) = 2(1 - t)^2\bigl[\phi'(t) + (1 + t)\phi''(t)\bigr]$. In particular:
+\begin{enumerate}
+\item[\textup{(i)}] \textbf{Bures--Wasserstein root-fidelity $\sqrt{F(\rho_1, \rho_2)} = \sqrt{1 - \frac{r^2}{2}(1 - t)}$:}
+\begin{equation}\label{eq:qubit-bures-exact}
+T_{S^2, \sqrt{F}}(t) \;=\; \frac{r^2 (1 - t)^2 \bigl(4 - r^2(3 - t)\bigr)}{8\bigl(1 - \frac{r^2}{2}(1 - t)\bigr)^{3/2}} \;>\; 0
+\end{equation}
+for every $r \in (0, 1)$ and every $t \in [-1, 1)$ (and for $r = 1$, $t \in (-1, 1)$). Consequently, minimizing the Bures--Wasserstein energy $\sum w_{ij}\,d_B^2(\rho_i, \rho_j)$ on $\Orb_r(\SU(2))^n$ is universally benign ($\mu_c = 0$) for every purity $r \in (0, 1]$.
+\item[\textup{(ii)}] \textbf{Quantum Jensen--Shannon divergence $-D_{\mathrm{JS}}(\rho_1, \rho_2) = h(x(t)) - h(r)$:} Writing $x(t) := r\sqrt{\frac{1+t}{2}} \in [0, r]$ and $h(x) := \frac{1+x}{2}\log\frac{1+x}{2} + \frac{1-x}{2}\log\frac{1-x}{2}$,
+\begin{equation}\label{eq:qubit-jsd-exact}
+T_{S^2, -D_{\mathrm{JS}}}(t) \;=\; \frac{r^2 (1 - t)^2}{4 x(t)}\left(\frac{1}{2}\log\frac{1 + x(t)}{1 - x(t)} + \frac{x(t)}{1 - x(t)^2}\right) \;>\; 0
+\end{equation}
+for every $r \in (0, 1]$ and every $t \in [-1, 1)$ (extending smoothly to $\frac{r^2(1-t)^2}{2} = 2r^2 > 0$ at $t = -1$, $x = 0$!). Consequently, minimizing $\sum w_{ij}\,D_{\mathrm{JS}}(\rho_i, \rho_j)$ on $\Orb_r(\SU(2))^n$ is universally benign ($\mu_c = 0$) for every purity $r \in (0, 1]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On $S^2 \subset \R^3$, along geodesics $\vec{u}_j(s) = \exp_{\vec{u}_j}(s v_a(\vec{u}_j))$, direct differentiation yields $\sum_{a=1}^3 (\dot{t}_a)^2 = (1-t)^2\|\vec{u}_1 + \vec{u}_2\|^2 = 2(1-t)^2(1+t)$ and $\sum_{a=1}^3 \ddot{t}_a = 2(3 - 2 + t^2) - 4 t = 2(1 - t)^2$, giving $T_{S^2, \phi}(t) = 2(1-t)^2[\phi'(t) + (1+t)\phi''(t)]$.
+
+For~(i), Jozsa's $2\times 2$ fidelity formula gives $F(\rho_1, \rho_2) = \Tr(\rho_1\rho_2) + 2\sqrt{\det\rho_1\det\rho_2} = \frac{1+r^2 t}{2} + \frac{1-r^2}{2} = 1 - \frac{r^2}{2}(1-t) =: a + b t$ ($a = 1 - \frac{r^2}{2}$, $b = \frac{r^2}{2}$). Differentiating $\phi_B(t) = \sqrt{a + bt}$ gives
+\[
+\phi_B'(t) + (1 + t)\phi_B''(t) \;=\; \frac{b}{4(a+bt)^{3/2}}\bigl(2a - b + bt\bigr) \;=\; \frac{r^2\bigl(4 - r^2(3 - t)\bigr)}{16\bigl(1 - \frac{r^2}{2}(1-t)\bigr)^{3/2}}.
+\]
+Multiplying by $2(1-t)^2$ proves~\eqref{eq:qubit-bures-exact}. For $0 < r < 1$ and $t \in [-1, 1)$, $4 - r^2(3 - t) \ge 4(1 - r^2) > 0$; for $r = 1$ and $t \in (-1, 1)$, $4 - (3-t) = 1 + t > 0$ (and antipodal pure edges $t = -1$ are ruled out identically as in Theorem~\ref{thm:pure-power-fidelity}(i)).
+
+For~(ii), the eigenvalues of $\frac{\rho_1+\rho_2}{2} = \frac{1}{2}(I_2 + r\frac{\vec{u}_1+\vec{u}_2}{2}\cdot\vec{\sigma})$ are $\frac{1 \pm x(t)}{2}$ where $x(t) = r\|\frac{\vec{u}_1+\vec{u}_2}{2}\| = r\sqrt{\frac{1+t}{2}}$, so $-D_{\mathrm{JS}}(\rho_1, \rho_2) = h(x(t)) - h(r)$. Applying the chain rule with $x'(t) = \frac{r^2}{4x}$ and $x''(t) = -\frac{r^2}{8x(1+t)}$ yields
+\[
+\phi'(t) + (1 + t)\phi''(t)
+\;=\; \frac{r^2}{8 x}\,\frac{d}{dx}\bigl(x\,h'(x)\bigr)
+\;=\; \frac{r^2}{8 x}\left(\frac{1}{2}\log\frac{1+x}{1-x} + \frac{x}{1 - x^2}\right) \;>\; 0 \qquad (\forall\,x \in (0, 1)),
+\]
+with smooth limit $\lim_{x \to 0^+} \frac{1}{x}(\frac{1}{2}\log\frac{1+x}{1-x} + \frac{x}{1-x^2}) = 2 > 0$ at $t = -1$! Multiplying by $2(1-t)^2$ proves~\eqref{eq:qubit-jsd-exact}. Notice that this argument applies verbatim to any smooth $h(x)$ with $(x h'(x))' > 0$ on $(0, r)$, covering all Tsallis and R\'enyi Jensen--Shannon qubit divergences as well!
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.84\textwidth,
+  height=6.2cm,
+  xlabel={Bloch overlap $t = \langle \vec{u}_1, \vec{u}_2 \rangle \in [-1, 1]$},
+  ylabel={Qubit Bures conformal trace $T_{S^2, \sqrt{F}}(t)$},
+  xmin=-1.0, xmax=1.0,
+  ymin=-0.05, ymax=2.2,
+  grid=major,
+  grid style={dashed, gray!35},
+  axis lines=left,
+  legend pos=north east,
+  legend style={font=\footnotesize, fill=white, fill opacity=0.92, draw=gray!50},
+  every axis label/.style={font=\small},
+  tick label style={font=\footnotesize},
+]
+  % r = 0.5
+  \addplot[green!55!black, thick, samples=120, domain=-1.0:1.0]
+    {(0.25*(1-x)^2*(4 - 0.25*(3-x))) / (8*(1 - 0.125*(1-x))^1.5)};
+  \addlegendentry{{Mixed qubit $r = 0.50$ (strictly $> 0$ on $[-1, 1)$)}}
+
+  % r = 0.8
+  \addplot[blue!75!black, very thick, samples=120, domain=-1.0:1.0]
+    {(0.64*(1-x)^2*(4 - 0.64*(3-x))) / (8*(1 - 0.32*(1-x))^1.5)};
+  \addlegendentry{{Mixed qubit $r = 0.80$ (strictly $> 0$ on $[-1, 1)$)}}
+
+  % r = 0.95
+  \addplot[orange!85!black, very thick, densely dashed, samples=140, domain=-1.0:1.0]
+    {(0.9025*(1-x)^2*(4 - 0.9025*(3-x))) / (8*(1 - 0.45125*(1-x))^1.5)};
+  \addlegendentry{{Near-pure qubit $r = 0.95$ (strictly $> 0$ on $[-1, 1)$)}}
+
+  % r = 1.0 (pure limit: (1-x)^2 * (1+x) / (8 * ((1+x)/2)^1.5) = (1-x)^2 / (2*sqrt(2)*sqrt(1+x)))
+  \addplot[red!75!black, very thick, dashdotted, samples=120, domain=-0.88:1.0]
+    {((1-x)^2) / (2.828427 * sqrt(1+x))};
+  \addlegendentry{{Pure qubit $r = 1.00$ ($\to +\infty$ as $t \to -1^+$)}}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact mixed-qubit Bures--Wasserstein conformal Hessian trace $T_{S^2, \sqrt{F}}(t)$ across purities $r \in \{0.50, 0.80, 0.95, 1.00\}$ (Theorem~\ref{thm:qubit-bures-jsd}(i)). Despite $\sqrt{F}$ being strictly concave in $\Tr(\rho_1\rho_2)$, the conformal trace remains strictly positive everywhere away from synchronization ($t < 1$), proving universal benignness $\mu_c = 0$ for all purities $r \in (0, 1]$.}
+\label{fig:qubit-bures}
+\end{figure}
+
+\section{Theorem 4: Universal Real-Rebit (\texorpdfstring{$\SO(d)$}{SO(d)}) Obstruction Theorem}\label{sec:real-traps}
+
+We now complete the real-vs-complex quantum separation by proving that in real quantum mechanics ($\beta = 1$, $\SO(d)$), the negative $(\beta - 2) = -1$ cross term in Theorem~\ref{thm:master-beta-monge} is not a mere proof artifact: \emph{every} non-scalar real density-matrix orbit $\Orb_\lambda(\SO(d))$ ($d \ge 2$) and \emph{every} strictly convex Petz $f$-divergence $D_\varphi$ ($\varphi'' > 0$) admits Morse--Bott strictly stable spurious local minima on the dense blow-up graphs $C_5[K_m]$, forcing $\mu_c(\Orb_\lambda(\SO(d)), D_\varphi) \ge \frac{3}{5}$!
+
+\begin{theorem}[Universal Real-Rebit Obstruction Theorem]\label{thm:real-rebit-traps}
+Let $d \ge 2$, let $\lambda = (\lambda_1 = \dots = \lambda_p > \lambda_{p+1} \ge \dots \ge \lambda_d > 0)$ ($1 \le p \le d - 1$) be \emph{any} non-scalar positive spectrum, and let $\varphi \in C^2((0, \infty))$ be \emph{any} strictly convex function ($\varphi'' > 0$). Consider the undirected blow-up graph $C_5[K_m]$ ($N = 5m$ vertices, uniform degree $3m - 1$, unit weights) with five clusters $V_0, \dots, V_4$ of size $m \ge 1$. Place the $C_5$ rotation in the top adjacent spectral plane $(1, p+1)$:
+\begin{equation}\label{eq:c5-real-config}
+\rho_u^\star \;:=\; R_k\,\diag(\lambda)\,R_k^\top \qquad (u \in V_k,\;\; k \in \Z_5),
+\end{equation}
+where $R_k \in \SO(d)$ rotates the $(e_1, e_{p+1})$-plane by angle $\theta_k = \frac{k\pi}{5}$ and acts as the identity on all other coordinates. Then for every $m \ge 1$, $\rho^\star$ is a Morse--Bott strict local minimum of $\mathcal{E}_{D_\varphi}(\rho) = \sum_{\{u,v\} \in E(C_5[K_m])} \bigl(D_\varphi(\rho_u\|\rho_v) + D_\varphi(\rho_v\|\rho_u)\bigr)$ on $\Orb_\lambda(\SO(d))^{5m}$ (its Hessian has strictly positive eigenvalues on every tangent direction orthogonal to the global $\SO(d)$ symmetry orbit!). Consequently,
+\begin{equation}\label{eq:real-rebit-bound}
+\mu_c\bigl(\Orb_\lambda(\SO(d)),\, D_\varphi\bigr) \;\ge\; \lim_{m\to\infty} \frac{3m - 1}{5m} \;=\; \frac{3}{5}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On any undirected graph, minimizing $\mathcal{E}_{D_\varphi}$ is equivalent to maximizing $\mathcal{F}(\rho) := \sum_{\{u,v\}\in E} \Phi_M(\rho_u, \rho_v)$ with the \emph{symmetrized} strict Monge kernel $M := \frac{1}{2}(M_\varphi + M_\varphi^\top)$ ($M_{iq} = M_{qi}$, $\Delta_{ij; rs}(M) > 0$ whenever $\lambda_i > \lambda_j$ and $\lambda_r > \lambda_s$). Parameterize local perturbations around $R_k$ by $U_u = R_k \exp(A_u)$ ($A_u \in \mathfrak{so}(d)$). Since $R_k$ acts nontrivially only on indices $\{1, p+1\}$, the tangent space of $\Orb_\lambda(\SO(d))$ at $\rho_u^\star$ (consisting of all pairs $(a, b)$ with $\lambda_a \neq \lambda_b$) splits into four mutually orthogonal sectors preserved by $\Hess\mathcal{F}(\rho^\star)$:
+
+\emph{First-order criticality:} Every vertex $u \in V_k$ has $m - 1$ intra-cluster neighbors at relative angle $0$ (zero gradient), $m$ neighbors in $V_{k+1}$ at relative angle $+\frac{\pi}{5}$, and $m$ neighbors in $V_{k-1}$ at relative angle $-\frac{\pi}{5}$. By oddness of $\sin(2\theta)$ and $\sin(\theta)$, all first-order derivatives cancel identically: $\nabla \mathcal{F}(\rho^\star) = 0$.
+
+\emph{Sector 1 --- In-plane $(1, p+1)$ rotations ($A_u = \psi_u E_{1, p+1}$):}
+For any two vertices with angles $\theta_u, \theta_v$ and perturbations $\psi_u, \psi_v$, $P_{11} = P_{p+1,p+1} = \cos^2(\Delta\theta)$, $P_{1,p+1} = P_{p+1,1} = \sin^2(\Delta\theta)$ ($\Delta\theta = \theta_v - \theta_u + \psi_v - \psi_u$), giving
+\[
+\Phi_M(\rho_u, \rho_v) \;=\; \text{const} + \frac{1}{2}\,\Delta_{1,p+1;\,1,p+1}(M)\,\cos(2\Delta\theta).
+\]
+Since $\Delta_{1,p+1;\,1,p+1}(M) > 0$, this is \emph{identically} the classical Kuramoto cosine objective on $C_5[K_m]$ at winding angle $2\theta_k = \frac{2\pi k}{5}$! Because $\cos(\frac{2\pi}{5}) = \frac{\sqrt{5}-1}{4} > 0$ on inter-cluster edges and $\cos(0) = 1 > 0$ on intra-cluster edges, the in-plane Hessian $-\Hess\mathcal{F}|_{\mathrm{Sec}\,1}$ is a weighted graph Laplacian with strictly positive edge weights on the connected graph $C_5[K_m]$, hence strictly positive definite on all directions orthogonal to the $1$-dimensional global in-plane $\SO(2)$ rotation!
+
+\emph{Sector 2 --- Out-of-plane $(1, l)$ and $(p+1, l)$ rotations for $l > p+1$ ($\lambda_1 > \lambda_{p+1} \ge \lambda_l$):}
+Fix any $l > p+1$, and write $A_u = a_u E_{1, l} + b_u E_{p+1, l}$ (if $\lambda_l = \lambda_{p+1}$, $b_u$ lies in the stabilizer and is omitted; the block reduces to $a_u$ alone). Set
+\[
+A := \Delta_{1,l;\,1,l}(M) > 0, \qquad B := \Delta_{1,l;\,p+1,l}(M) = \Delta_{p+1,l;\,1,l}(M) \ge 0, \qquad D := \Delta_{p+1,l;\,p+1,l}(M) \ge 0,
+\]
+where $B = C$ by symmetry of $M$, and crucially
+\begin{equation}\label{eq:monge-abd}
+A + D - 2B \;=\; \Delta_{1,p+1;\,1,p+1}(M) \;>\; 0!
+\end{equation}
+Expanding $U_u^\top U_v$ to second order on a single edge $(u, v)$ with relative rotation angle $\theta$ ($c = \cos\theta, s = \sin\theta$) yields the exact $4\times 4$ negative half-Hessian $Q(\theta) := -\frac{1}{2}\Hess\Phi_M$ in $(a_u, b_u, a_v, b_v)$:
+\[
+Q(\theta) \;=\; \begin{pmatrix}
+A c^2 + B s^2 & \frac{A - D}{2} c s & -A c & B s \\
+\frac{A - D}{2} c s & B s^2 + D c^2 & -B s & -D c \\
+-A c & -B s & A c^2 + B s^2 & -\frac{A - D}{2} c s \\
+B s & -D c & -\frac{A - D}{2} c s & B s^2 + D c^2
+\end{pmatrix}.
+\]
+(Note that on intra-cluster edges $\theta = 0$, $Q(0) = \begin{psmallmatrix} 1 & -1 \\ -1 & 1 \end{psmallmatrix} \otimes \diag(A, D) \succeq 0$!)
+Summing over the $C_5[K_m]$ blow-up: on each cluster $V_k$, decompose $(a_u, b_u)_{u \in V_k}$ into the cluster-constant mean $(\bar{a}_k, \bar{b}_k)$ and zero-sum intra-cluster fluctuations. For intra-cluster fluctuations, the intra-cluster $K_m$ block contributes $m\diag(A, D)$ while inter-cluster diagonal terms contribute $2m\diag(A c_5^2 + B s_5^2,\, B s_5^2 + D c_5^2) \succ 0$ ($c_5 = \cos\frac{\pi}{5}, s_5 = \sin\frac{\pi}{5}$), strictly positive definite!
+
+For cluster-constant modes $(\bar{a}_k, \bar{b}_k)_{k \in \Z_5}$, note that $R_5 = \diag(-1, -1, 1, \dots, 1)$ reverses the $(e_1, e_{p+1})$ frame after one full trip around $C_5$, so the natural periodicity condition for local coordinates $(a_k, b_k)$ is \emph{anti-periodic} ($\bar{a}_{k+5} = -\bar{a}_k, \bar{b}_{k+5} = -\bar{b}_k$; equivalently, global displacements $w_k = R_k(\bar{a}_k, \bar{b}_k)$ are $5$-periodic!). Diagonalizing in the five anti-periodic Fourier modes $\omega_q = e^{i\pi(2q+1)/5}$ ($q = 0, 1, 2, 3, 4$; $u_q = \cos\frac{\pi(2q+1)}{5}$, $v_q = \sin\frac{\pi(2q+1)}{5}$), the off-diagonal $\pm\frac{A-D}{2}c_5 s_5$ terms cancel identically between $\theta = +\frac{\pi}{5}$ and $\theta = -\frac{\pi}{5}$, leaving the exact $2\times 2$ Hermitian blocks (scaled by $m$):
+\[
+M_q \;=\; \begin{pmatrix}
+2 A c_5^2 + 2 B s_5^2 - 2 A c_5 u_q & 2 i B s_5 v_q \\
+-2 i B s_5 v_q & 2 B s_5^2 + 2 D c_5^2 - 2 D c_5 u_q
+\end{pmatrix}.
+\]
+Exact evaluation over $\Q(\sqrt{5})$ yields:
+\begin{itemize}
+\item \textbf{Modes $2q+1 \in \{1, 9\}$ ($\phi_q = \pm\frac{\pi}{5}$):} $\det(M_q) = 0$ identically (precisely the $2$-dimensional global $\SO(d)$ rotation zero modes in the $\operatorname{span}\{e_1, e_{p+1}\} \times e_l$ subspace!), and $\Tr(M_q) = \frac{5 - \sqrt{5}}{2} B \ge 0$ (strictly positive whenever $\lambda_{p+1} > \lambda_l$; when $\lambda_{p+1} = \lambda_l$, $B = D = 0$ and the $b$-coordinate is in the stabilizer, leaving $M_q^{(1,1)} = 0$ as the sole global rotation mode).
+\item \textbf{Modes $2q+1 \in \{3, 7\}$ ($\phi_q = \pm\frac{3\pi}{5}$):}
+\begin{align*}
+M_q^{(1,1)} &= \frac{5+\sqrt{5}}{4}A + \frac{5-\sqrt{5}}{4}B > 0, \qquad M_q^{(2,2)} = \frac{5-\sqrt{5}}{4}B + \frac{5+\sqrt{5}}{4}D \ge 0, \\
+\det(M_q) &= \frac{5}{8}\Bigl[2B(A + D) + (3 + \sqrt{5}) A D - (\sqrt{5} - 1) B^2\Bigr].
+\end{align*}
+Using $A + D > 2B$ from~\eqref{eq:monge-abd} and $\sqrt{5} < \frac{5}{2}$, we obtain
+\[
+2B(A + D) - (\sqrt{5} - 1) B^2 \;>\; (5 - \sqrt{5}) B^2 \;>\; \frac{5}{2} B^2 \;\ge\; 0,
+\]
+so $\det(M_q) > 0$ whenever $B + D > 0$ (and if $\lambda_{p+1} = \lambda_l$, $b$ is omitted and $M_q^{(1,1)} = \frac{5+\sqrt{5}}{4}A > 0$)!
+\item \textbf{Mode $2q+1 = 5$ ($\phi_q = \pi$):}
+\begin{align*}
+M_2^{(1,1)} &= \frac{5 + 3\sqrt{5}}{4}A + \frac{5-\sqrt{5}}{4}B > 0, \\
+\det(M_2) &= \frac{5}{8}\Bigl[(1 + \sqrt{5})B(A + D) + (7 + 3\sqrt{5}) A D + (3 - \sqrt{5}) B^2\Bigr] \;>\; 0,
+\end{align*}
+since $3 - \sqrt{5} > \frac{1}{2} > 0$! Thus $M_q \succ 0$ on all non-gauge modes in Sector~2.
+\end{itemize}
+
+\emph{Sector 3 --- Out-of-plane $(p+1, l)$ rotations for $2 \le l \le p$ (degenerate top eigenspace $\lambda_l = \lambda_1 > \lambda_{p+1}$):}
+Since $\lambda_l = \lambda_1$, $(1, l)$ lies in the stabilizer (omitted). The remaining coordinate $b_u E_{p+1, l}$ is governed identically by the $(1, 1)$-entry of Sector~2 with roles $1 \leftrightarrow p+1$ swapped ($A' = \Delta_{1,p+1;1,p+1}(M) > 0$, $B' = D' = 0$), yielding $M_q = 0$ on the global rotation modes $2q+1 \in \{1, 9\}$ and $M_q = \frac{5+\sqrt{5}}{4}A' > 0$ ($2q+1 \in \{3, 7\}$) and $\frac{5+3\sqrt{5}}{4}A' > 0$ ($2q+1 = 5$)!
+
+\emph{Sector 4 --- Fixed-frame $(l, l')$ rotations for $l, l' \notin \{1, p+1\}$ with $\lambda_l \neq \lambda_{l'}$:}
+Because $R_k$ acts as the identity on $e_l, e_{l'}$, every edge $\{u, v\}$ of $C_5[K_m]$ has relative angle $0$ in this plane, contributing $-\Delta_{l,l';\,l,l'}(M)(\gamma_u - \gamma_v)^2 \le 0$ with $\Delta_{l,l';\,l,l'}(M) > 0$, which is strictly negative on every vector orthogonal to the $1$-dimensional global constant $\SO(d)$ rotation!
+
+Combining Sectors~1--4 proves that $\Hess\mathcal{F}(\rho^\star) \prec 0$ strictly on the entire normal space to the global $\SO(d)$ symmetry orbit! Since $C_5[K_m]$ has minimum degree ratio $\frac{3m - 1}{5m} \to \frac{3}{5}$, this establishes~\eqref{eq:real-rebit-bound}.
+\end{proof}
+
+\begin{remark}[Real-Rebit Traps for Bures--Wasserstein and Quantum Jensen--Shannon]\label{rem:rebit-bures}
+For $2$-dimensional real rebits ($\Orb_r(\SO(2)) \cong S^1$, $t = \cos(2\Delta\theta)$), every smooth strictly increasing $\phi(t)$ satisfies $\frac{d^2}{d\alpha^2}\phi(\cos\alpha) = -\cos\alpha\,\phi'(\cos\alpha) + \sin^2\alpha\,\phi''(\cos\alpha)$; at $\alpha = \frac{2\pi}{5}$ ($\cos\alpha = \frac{\sqrt{5}-1}{4} > 0$), any concave $\phi$ ($\phi'' \le 0$) makes $-\cos\alpha\,\phi' + \sin^2\alpha\,\phi'' < 0$ \emph{even more negative} than Hilbert--Schmidt! Consequently, both Bures root-fidelity $\sqrt{F}$ and Quantum Jensen--Shannon $-D_{\mathrm{JS}}$ also obey $\mu_c(\Orb_r(\SO(2)), \cdot) \ge \frac{3}{5}$ (and numerically we observe strict $C_5$ local maxima in $\Orb_\lambda(\SO(3))$ for both as well).
+\end{remark}
+
+\section{Four-Layer Verification Architecture}\label{sec:verification}
+
+All verification artifacts are publicly archived at \url{https://github.com/lluiseriksson/quantum-divergence-synchronization-dichotomy} (in the AIRR archival deposit, \texttt{scripts/} is mirrored under \texttt{python/}):
+
+\begin{enumerate}
+\item \textbf{Layer 1 --- Standalone Zero-Mathlib Lean~4.36.0 Formalization} (\nolinkurl{lean/QuantumDivergenceSynchronization.lean}, \nolinkurl{lean/AuditAxioms.lean}):
+Twenty-five constructive integer-ring lemmas certifying the K\"ahler sign-cancellation and bilinear factorization identities, Monge supermodularity telescoping and positivity for $\chi^2$, Hellinger, and non-rank-$1$ symmetric $\chi^2$ Petz kernels, the Hurwitz involution coefficients over $\C(\Z)$ and $\Hq(\Z)$, the Hurwitz--Dyson $\beta \in \{1, 2, 4\}$ dichotomy, the exact $\FP^{d-1}$ power-fidelity threshold factor and $\log u$ separation, strict positivity of the mixed-qubit Bures--Wasserstein numerator $4q^2 b - p^2(3b - a) > 0$, and the radical-free rational certificates for the $C_5[K_m]$ anti-periodic Fourier determinants over $\Q(\sqrt{5})$ and density limit $\frac{3}{5}$. Compiled under \texttt{lean -DwarningAsError=true} with pure constructive axioms \texttt{[propext, Quot.sound]} (\texttt{0~sorryAx}, \texttt{0~Classical.choice}, \texttt{0~Lean.ofReduceBool}, \texttt{0~Lean.trustCompiler}; \nolinkurl{data/lean_axioms_audit.txt}).
+\item \textbf{Layer 2 --- AST-Pure Zero-Float Exact SymPy Verifier} (\nolinkurl{verify_quantum_divergence_sync.py}):
+Self-audited \texttt{ZERO\_FLOAT\_AST\_CLEAN} (zero float literals, zero \texttt{float()}, zero \texttt{numpy}/\texttt{scipy}/\texttt{mpmath}/\texttt{math}, zero \texttt{.evalf()}). Verifies symbolically with exact arithmetic over $\Q$, $\Q(i)$ (via \texttt{DomainMatrix(QQ\_I)}), and $\Q(\sqrt{5})$: (a) Hurwitz involution identity for $\beta = 1, 2, 4$; (b) exact Master $\beta$-Hurwitz--Petz--Monge identity on rational Cayley-transform matrices in $\SO(3), \SU(3), \Sp(3)$ for non-rank-$1$ symmetric $\chi^2$, asymmetric $\chi^2$, and generic asymmetric payoffs (zero exact difference, zero finite differences); (c) exact $\FP^2$ power-fidelity and $\log u$ identities at Pythagorean overlap $u = 9/25$ and symbolic $p$; (d) exact mixed-qubit Bures and Quantum Jensen--Shannon conformal traces; and (e) exact $4\times 4$ out-of-plane Hessian $H_4(\theta)$ and all five anti-periodic $2\times 2$ Fourier blocks on $C_5$. Digest:
+\begin{center}
+\texttt{\scriptsize master\_sha256: c6869f115ac860fee41060c2e70b4321f146b0df5feb08f2cea5386ef10490d0}
+\end{center}
+\item \textbf{Layer 3 --- Complete Analytic Proofs:} Sections~\ref{sec:setup}--\ref{sec:real-traps} of this manuscript.
+\item \textbf{Layer 4 --- Segregated Exploratory Numerics} (\nolinkurl{exploratory_mixed_bures_jsd.py}, seed \texttt{20261203}): Strictly separated from proved theorems; probes the KKS conformal trace of Bures root-fidelity $\sqrt{F}$, Uhlmann $F$, Quantum Jensen--Shannon $-D_{\mathrm{JS}}$, and Sandwiched R\'enyi $-\widetilde{Q}_2$ on mixed orbits $\Orb_\lambda(\SU(d))$ for $d \in \{3, 4\}$ (all tested Haar-random and permutation pairs returned strictly positive traces, informing Open Problems~\ref{op:mixed-bures-jsd} and~\ref{op:sandwiched-renyi}).
+\end{enumerate}
+
+\section{Open Problems}\label{sec:open}
+
+\begin{openproblem}[Universal Benignness of Mixed-State Bures--Wasserstein and Quantum Jensen--Shannon Synchronization for $d \ge 3$]\label{op:mixed-bures-jsd}
+Theorem~\ref{thm:qubit-bures-jsd} proves $\mu_c = 0$ for mixed-state Bures--Wasserstein ($\sqrt{F}$) and Quantum Jensen--Shannon ($-D_{\mathrm{JS}}$) synchronization in $d = 2$ (all purities $r \in (0, 1]$), and Theorem~\ref{thm:pure-power-fidelity} proves $\mu_c = 0$ for pure-state Bures ($\CP^{d-1}$, all $d \ge 2$). Our segregated numerical probes (\nolinkurl{exploratory_mixed_bures_jsd.py}, $d \in \{3, 4\}$) show strictly positive KKS conformal traces across all tested Haar-random and permutation pairs (e.g.\ $\min T_{\sqrt{F}}^{\mathrm{KKS}} \approx +0.0412$ and $\min T_{-D_{\mathrm{JS}}}^{\mathrm{KKS}} \approx +0.0750$ on $d = 3$, $\lambda = (0.80, 0.15, 0.05)$). Prove (or falsify!) that $T_{\sqrt{F}}^{\mathrm{KKS}}(\rho_1, \rho_2) > 0$ and $T_{-D_{\mathrm{JS}}}^{\mathrm{KKS}}(\rho_1, \rho_2) > 0$ for all $\rho_1 \neq \rho_2 \in \Orb_\lambda(\SU(d))$ for every $d \ge 3$.
+\end{openproblem}
+
+\begin{openproblem}[Sandwiched R\'enyi Divergences $\widetilde{D}_\alpha$ Across $\alpha \in [\frac{1}{2}, \infty)$]\label{op:sandwiched-renyi}
+Corollary~\ref{cor:petz-universal} proves $\mu_c = 0$ for all Petz--R\'enyi divergences via exact Monge supermodularity in $P_{iq}$. By contrast, the M\"uller-Lennert--Dupuis--Szehr--Fehr--Tomamichel / Wilde--Winter--Yang \emph{sandwiched R\'enyi divergences} $\widetilde{Q}_\alpha(\rho_1\|\rho_2) = \Tr\bigl((\rho_2^{\frac{1-\alpha}{2\alpha}}\rho_1\rho_2^{\frac{1-\alpha}{2\alpha}})^\alpha\bigr)$ ($\alpha = \frac{1}{2}$ gives Bures $\sqrt{F}$; $\alpha = 2$ gives $\Tr(\rho_1\rho_2^{-1/2}\rho_1\rho_2^{-1/2})$) are genuinely non-commutative functions not determined by $P_{iq}$ alone. Our exploratory probes for $\alpha = 2$ give strictly positive KKS traces ($\min \approx +0.3047$ at $d = 3$, $+7.5965$ at $d = 4$). Does universal benignness ($\mu_c = 0$) extend to all sandwiched R\'enyi divergences $\alpha \in [\frac{1}{2}, \infty)$ on $\Orb_\lambda(\SU(d))$?
+\end{openproblem}
+
+\begin{openproblem}[Sharp Real-Rebit Threshold $\mu_c(\Orb_\lambda(\SO(d)), D_\varphi)$ and Non-Associative Octonionic States]\label{op:real-sharp-octonion}
+Theorem~\ref{thm:real-rebit-traps} establishes $\mu_c(\Orb_\lambda(\SO(d)), D_\varphi) \ge \frac{3}{5}$ universally for real rebits, while $\mu_c = 0$ for $\beta \in \{2, 4\}$. Does the exact real-rebit threshold depend on the convexity profile of $\varphi$ or reach the classical Kuramoto threshold $\frac{3}{4}$? And for the exceptional octonionic Jordan algebra $\Herm_3(\mathbb{O})$ ($\beta = 8$, rank-$1$ states on the Cayley plane $\mathbb{OP}^2 = F_4/\mathrm{Spin}(9)$), does the Hurwitz power-fidelity threshold extend to $p_c(8) = -3$?
+\end{openproblem}
+
+\paragraph{AI Assistance and Verification Scope Disclosure.}
+This manuscript, its Lean~4 formalization, and its exact symbolic verification suite were developed by Lluis Eriksson using Google Antigravity as an interactive mathematical discovery, proof-auditing, and formalization assistant. As detailed in Section~\ref{sec:verification}, Layer~1 (Lean~4.36.0) machine-checks 25 auxiliary integer-ring algebraic and rational-bracket lemmas; Layer~2 (SymPy, \texttt{ZERO\_FLOAT\_AST\_CLEAN}) machine-checks exact symbolic/rational instances of the Master $\beta$-Hurwitz--Petz--Monge identity ($d = 3$, $\beta \in \{1, 2, 4\}$), the $\FP^2$ power-fidelity threshold law, mixed-qubit Bures/JSD identities, and the $C_5$ anti-periodic Fourier blocks; and Layer~3 (Sections~\ref{sec:setup}--\ref{sec:real-traps}) provides the complete analytic proofs.
+
+\begin{thebibliography}{18}
+
+\bibitem{AbdallaBandeiraKassabovSouzaStrogatzTownsend2024}
+P.~Abdalla, A.~S.~Bandeira, M.~Kassabov, V.~Souza, S.~H.~Strogatz, and A.~Townsend,
+\emph{Expander graphs are globally synchronising},
+Invent.\ Math.\ \textbf{238} (2024), 1--40.
+
+\bibitem{BhatiaJainLim2019}
+R.~Bhatia, T.~Jain, and Y.~Lim,
+\emph{On the Bures--Wasserstein distance between positive definite matrices},
+Expo.\ Math.\ \textbf{37} (2019), no.~2, 165--191.
+
+\bibitem{BrietHarremoes2009}
+J.~Bri\"et and P.~Harremo\"es,
+\emph{Properties of classical and quantum Jensen--Shannon divergence},
+Phys.\ Rev.\ A \textbf{79} (2009), 052311.
+
+\bibitem{Dyson1962}
+F.~J.~Dyson,
+\emph{The threefold way: Algebraic structure of symmetry groups and ensembles in quantum mechanics},
+J.\ Math.\ Phys.\ \textbf{3} (1962), 1199--1215.
+
+\bibitem{Eriksson2026Cartan}
+L.~Eriksson,
+\emph{The Cartan symmetric space synchronization dichotomy: Universal Hermitian benignness, master $\beta$-Grassmannian identities, and simply-connected central obstructions},
+AIRR Preprint ARR-2026-3X1X7GYZDN96TTSF (2026).
+
+\bibitem{Eriksson2026Coadjoint}
+L.~Eriksson,
+\emph{The universal coadjoint orbit, mixed quantum state, and flag-manifold synchronization dichotomy},
+AIRR Preprint ARR-2026-1ZKFJKHDMN8A3965 (2026).
+
+\bibitem{HiaiMosonyi2011}
+F.~Hiai and M.~Mosonyi,
+\emph{Different quantum $f$-divergences and the reversibility of quantum operations},
+Rev.\ Math.\ Phys.\ \textbf{29} (2017), 1750023.
+
+\bibitem{HiaiMosonyiPetzBeny2011}
+F.~Hiai, M.~Mosonyi, D.~Petz, and C.~B\'eny,
+\emph{Quantum $f$-divergences and error correction},
+Rev.\ Math.\ Phys.\ \textbf{23} (2011), no.~7, 691--747.
+
+\bibitem{KassabovStrogatzTownsend2022}
+M.~Kassabov, S.~H.~Strogatz, and A.~Townsend,
+\emph{A global synchronization theorem for oscillators on a random graph},
+Chaos \textbf{32} (2022), 093119.
+
+\bibitem{LingXuBandeira2019}
+S.~Ling, R.~Xu, and A.~S.~Bandeira,
+\emph{On the landscape of synchronization networks: A perspective from nonconvex optimization},
+SIAM J.\ Optim.\ \textbf{29} (2019), no.~3, 1879--1907.
+
+\bibitem{MajteyLambertiPrato2005}
+A.~P.~Majtey, P.~W.~Lamberti, and D.~P.~Prato,
+\emph{Jensen--Shannon divergence as a measure of distinguishability between mixed quantum states},
+Phys.\ Rev.\ A \textbf{72} (2005), 052310.
+
+\bibitem{Markdahl2020}
+J.~Markdahl,
+\emph{Synchronization on Riemannian manifolds: Multiply connected implies multistable},
+IEEE Trans.\ Automat.\ Control \textbf{66} (2021), no.~9, 4311--4318.
+
+\bibitem{MarkdahlThunbergGoncalves2018}
+J.~Markdahl, J.~Thunberg, and J.~Gon\c{c}alves,
+\emph{Almost global consensus on the $n$-sphere},
+IEEE Trans.\ Automat.\ Control \textbf{63} (2018), no.~6, 1664--1675.
+
+\bibitem{NielsenChuang2010}
+M.~A.~Nielsen and I.~L.~Chuang,
+\emph{Quantum Computation and Quantum Information},
+10th Anniversary Ed., Cambridge Univ.\ Press (2010).
+
+\bibitem{Petz1986}
+D.~Petz,
+\emph{Quasi-entropies for finite quantum systems},
+Rep.\ Math.\ Phys.\ \textbf{23} (1986), no.~1, 57--65.
+
+\bibitem{RenouEtAl2021}
+M.-O.~Renou, D.~Trillo, M.~Weilenmann, T.~P.~Le, A.~Tavakoli, N.~Gisin, A.~Ac\'in, and M.~Navascu\'es,
+\emph{Quantum theory based on real numbers can be experimentally falsified},
+Nature \textbf{600} (2021), 625--629.
+
+\bibitem{Taylor2012}
+R.~Taylor,
+\emph{There is no non-zero stable fixed point for dense networks in the homogeneous Kuramoto model},
+J.\ Phys.\ A \textbf{45} (2012), 055102.
+
+\bibitem{Uhlmann1976}
+A.~Uhlmann,
+\emph{The ``transition probability'' in the state space of a $*$-algebra},
+Rep.\ Math.\ Phys.\ \textbf{9} (1976), no.~2, 273--279.
+
+\bibitem{Wilde2017}
+M.~M.~Wilde,
+\emph{Quantum Information Theory},
+2nd Ed., Cambridge Univ.\ Press (2017).
+
+\end{thebibliography}
+
+\end{document}
