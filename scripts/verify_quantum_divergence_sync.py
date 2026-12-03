@@ -448,6 +448,7 @@ def verify_pure_state_power_fidelity() -> dict:
 
     T_up = sp.simplify(4 * (1 - u) * ((beta_sym - 2 * u) * sp.diff(u ** p, u) + 2 * u * (1 - u) * sp.diff(u ** p, u, 2)))
     assert sp.simplify(T_up - 4 * p * u ** (p - 1) * (1 - u) * (beta_sym + 2 * p - 2 - 2 * p * u)) == 0
+    assert sp.simplify(T_up.subs({beta_sym: 1, p: sp.Rational(1, 2)}) - (-2 * sp.sqrt(u) * (1 - u))) == 0
     T_log = sp.simplify(4 * (1 - u) * ((beta_sym - 2 * u) * sp.diff(sp.log(u), u) + 2 * u * (1 - u) * sp.diff(sp.log(u), u, 2)))
     assert sp.simplify(T_log - 4 * (beta_sym - 2) * (1 - u) / u) == 0
 
@@ -497,7 +498,7 @@ def verify_qubit_bures_and_jsd() -> dict:
 
     # (b) Quantum Jensen-Shannon: -S((rho1+rho2)/2) = h(x(t)) with x(t) = r*sqrt((1+t)/2)
     #     and h(x) = ((1+x)/2)*log((1+x)/2) + ((1-x)/2)*log((1-x)/2).
-    #     Chain rule identity: phi'(t) + (1+t)*phi''(t) = (r^2 / (4*x)) * d/dx [ x * h'(x) ]!
+    #     Chain rule identity: phi'(t) + (1+t)*phi''(t) = (r^2 / (8*x)) * d/dx [ x * h'(x) ]!
     h_fn = sp.Function("h")
     x_t = r * sp.sqrt((1 + t) / 2)
     phi_h = h_fn(x_t)
@@ -510,6 +511,11 @@ def verify_qubit_bures_and_jsd() -> dict:
     d_xhp = sp.diff(x * sp.diff(h_ent, x), x)
     expected_d_xhp = sp.Rational(1, 2) * sp.log((1 + x) / (1 - x)) + x / (1 - x ** 2)
     assert sp.simplify(sp.expand_log(d_xhp - expected_d_xhp, force=True)) == 0
+
+    # (b2) Real-rebit C_6[K_m] JSD stability (Remark 6.2): g(x) = (1/2)log((1+x)/(1-x)) - x/(3(1-x^2)) > 0 on (0, sqrt(3)/2]
+    g_js = sp.Rational(1, 2) * sp.log((1 + x) / (1 - x)) - x / (3 * (1 - x ** 2))
+    assert sp.simplify(sp.diff(g_js, x) - 2 * (1 - 2 * x ** 2) / (3 * (1 - x ** 2) ** 2)) == 0
+    assert (1 + sp.Rational(1, 4) + sp.Rational(9, 80) - sp.Rational(4, 3)) == sp.Rational(7, 240)
 
     # (c) Quaternionic mixed qubit S^4 (Sp(2)): T_{S^4, phi}(t) = T_{S^2, phi}(t) + 4*(1-t)*phi'(t)
     phi_fn = sp.Function("phi")
